@@ -407,6 +407,30 @@
       "youtube": null
     },
     {
+      "id": "superbike-final",
+      "section": "events",
+      "title": {
+        "en": "Superbike — final",
+        "pt": "Superbike — final"
+      },
+      "client": "Superbike Brasil",
+      "year": 2026,
+      "format": "16:9",
+      "duration": "0:46",
+      "role": {
+        "en": "Event film · edit, color, sound",
+        "pt": "Filme do evento · edição, cor, som"
+      },
+      "metrics": [],
+      "media": {
+        "loop": "https://media.kelsonfilms.xyz/work/superbike-final/loop.677d5ba1.mp4",
+        "poster": "https://media.kelsonfilms.xyz/work/superbike-final/poster.13c1dde0.jpg",
+        "full": "https://media.kelsonfilms.xyz/work/superbike-final/full.3a93a05f.mp4",
+        "fullSd": "https://media.kelsonfilms.xyz/work/superbike-final/full-sd.4b6617d4.mp4"
+      },
+      "youtube": null
+    },
+    {
       "id": "sameday-ascensao-final",
       "section": "events",
       "title": {
