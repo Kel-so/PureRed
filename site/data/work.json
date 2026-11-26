@@ -103,10 +103,10 @@
     },
     {
       "area": "c1",
-      "id": "sameday-ascensao-final",
+      "id": "superbike-final",
       "label": {
-        "en": "Same day edit",
-        "pt": "Same day edit"
+        "en": "Motorsport",
+        "pt": "Motorsport"
       }
     },
     {
@@ -426,7 +426,9 @@
         "loop": "https://media.kelsonfilms.xyz/work/superbike-final/loop.677d5ba1.mp4",
         "poster": "https://media.kelsonfilms.xyz/work/superbike-final/poster.13c1dde0.jpg",
         "full": "https://media.kelsonfilms.xyz/work/superbike-final/full.3a93a05f.mp4",
-        "fullSd": "https://media.kelsonfilms.xyz/work/superbike-final/full-sd.4b6617d4.mp4"
+        "fullSd": "https://media.kelsonfilms.xyz/work/superbike-final/full-sd.4b6617d4.mp4",
+        "loopHd": "https://media.kelsonfilms.xyz/work/superbike-final/loop-hd.12dcc4e4.mp4",
+        "posterHd": "https://media.kelsonfilms.xyz/work/superbike-final/poster-hd.066e5ff7.jpg"
       },
       "youtube": null
     },
