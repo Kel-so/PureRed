@@ -153,7 +153,8 @@
 
   const LOOPS = "video.loop-video";
   function playable(item) { return !!(item.media?.full || item.youtube); }
-  const byId = (id) => [work.reel, ...work.items].find((i) => i && i.id === id);
+  // the hero wall and the featured case only point at items, so everything shown up top is also in the mosaic
+  const byId = (id) => work.items.find((i) => i.id === id);
 
   // open any item in the player, even if it isn't in the current mosaic filter
   function openItem(item) {

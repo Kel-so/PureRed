@@ -56,25 +56,6 @@
       }
     }
   ],
-  "reel": {
-    "id": "voodoo-lounge-vinyl-night",
-    "title": {
-      "en": "Voodoo Lounge — vinyl night",
-      "pt": "Voodoo Lounge — noite dos discos"
-    },
-    "client": "Voodoo Lounge",
-    "format": "16:9",
-    "duration": "1:06",
-    "media": {
-      "loop": "https://media.kelsonfilms.xyz/work/voodoo-lounge-vinyl-night/loop.5bf6d075.mp4",
-      "poster": "https://media.kelsonfilms.xyz/work/voodoo-lounge-vinyl-night/poster.96ed5dab.jpg",
-      "full": "https://media.kelsonfilms.xyz/work/voodoo-lounge-vinyl-night/full.8e5a4b7a.mp4",
-      "fullSd": "https://media.kelsonfilms.xyz/work/voodoo-lounge-vinyl-night/full-sd.5ef53115.mp4",
-      "loopHd": "https://media.kelsonfilms.xyz/work/voodoo-lounge-vinyl-night/loop-hd.115e3a25.mp4",
-      "posterHd": "https://media.kelsonfilms.xyz/work/voodoo-lounge-vinyl-night/poster-hd.5e78d5e2.jpg"
-    },
-    "youtube": null
-  },
   "featured": "aftermovie-maringa",
   "wall": [
     {
@@ -429,6 +410,31 @@
         "fullSd": "https://media.kelsonfilms.xyz/work/superbike-final/full-sd.4b6617d4.mp4",
         "loopHd": "https://media.kelsonfilms.xyz/work/superbike-final/loop-hd.12dcc4e4.mp4",
         "posterHd": "https://media.kelsonfilms.xyz/work/superbike-final/poster-hd.066e5ff7.jpg"
+      },
+      "youtube": null
+    },
+    {
+      "id": "voodoo-lounge-vinyl-night",
+      "section": "events",
+      "title": {
+        "en": "Voodoo Lounge — vinyl night",
+        "pt": "Voodoo Lounge — noite dos discos"
+      },
+      "client": "Voodoo Lounge",
+      "format": "16:9",
+      "duration": "1:06",
+      "role": {
+        "en": "Event film",
+        "pt": "Filme do evento"
+      },
+      "metrics": [],
+      "media": {
+        "loop": "https://media.kelsonfilms.xyz/work/voodoo-lounge-vinyl-night/loop.5bf6d075.mp4",
+        "poster": "https://media.kelsonfilms.xyz/work/voodoo-lounge-vinyl-night/poster.96ed5dab.jpg",
+        "full": "https://media.kelsonfilms.xyz/work/voodoo-lounge-vinyl-night/full.8e5a4b7a.mp4",
+        "fullSd": "https://media.kelsonfilms.xyz/work/voodoo-lounge-vinyl-night/full-sd.5ef53115.mp4",
+        "loopHd": "https://media.kelsonfilms.xyz/work/voodoo-lounge-vinyl-night/loop-hd.115e3a25.mp4",
+        "posterHd": "https://media.kelsonfilms.xyz/work/voodoo-lounge-vinyl-night/poster-hd.5e78d5e2.jpg"
       },
       "youtube": null
     },

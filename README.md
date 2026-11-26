@@ -55,7 +55,7 @@ vercel.json            publica site/ na Vercel + redirects dos links antigos
   - `fullSd`: o mesmo vídeo em 720p (~3 Mbps). O player usa no celular e em conexão lenta, e troca pra ele sozinho se o 1080p travar.
   - `loopHd` / `posterHd`: loop maior (720p na abertura, 1080p no case em destaque). Só entra onde o loop de 960px ficaria esticado.
 - Item de `before-after` leva também `"before": { "loop", "poster", "full" }` (o bruto).
-- O vídeo do topo é `reel` no mesmo arquivo.
+- A abertura (`wall`: área + `id` + rótulo) e o case em destaque (`featured`) só apontam para `id`s de `items`, então todo vídeo que aparece lá em cima também está no mosaico.
 
 **Contato, pacotes, depoimentos** — `site/data/site.json`. `booking`, `price`, `clients` e `testimonials` vazios simplesmente não aparecem.
 
