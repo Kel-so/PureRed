@@ -2,6 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "outputDirectory": "site",
+  "rewrites": [{ "source": "/design", "destination": "/design.html" }],
   "redirects": [
     { "source": "/index-en.html", "destination": "/", "permanent": true },
     { "source": "/pricing.html", "destination": "/#rates", "permanent": true },

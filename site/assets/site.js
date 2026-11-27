@@ -77,7 +77,7 @@
 
   function pickLang() {
     const q = new URLSearchParams(location.search).get("lang");
-    if (q === "pt" || q === "en") return q;
+    if (q === "pt" || q === "en") { try { localStorage.setItem("lang", q); } catch (e) {} return q; }
     try { const s = localStorage.getItem("lang"); if (s === "pt" || s === "en") return s; } catch (e) {}
     return (navigator.language || "").toLowerCase().startsWith("pt") ? "pt" : "en";
   }
@@ -169,6 +169,7 @@
   // ---------- hero: a wall of looping monitors around the title panel ----------
   function renderWall() {
     const wall = $("#wall");
+    if (!wall) return;
     for (const m of wall.querySelectorAll(".monitor")) m.remove();
     const clips = [];
     (work.wall || []).forEach((slot, n) => {
@@ -330,6 +331,7 @@
 
   function renderWork() {
     const host = $("#work");
+    if (!host) return;
     host.replaceChildren();
     featuredItem = work.featured ? byId(work.featured) : null;
     const gridItems = work.items.filter((i) => i.section !== "before-after" && i !== featuredItem && !inDesign(i));
@@ -341,7 +343,10 @@
         el("h2", { class: "h2", text: t("work.title") }),
         lede),
       featuredItem ? caseBlock(featuredItem) : null,
-      workGrid.chips ? el("div", { class: "other" }, el("span", { class: "mono other-label", text: t("work.other") }), workGrid.chips) : null,
+      el("div", { class: "other" },
+        workGrid.chips ? [el("span", { class: "mono other-label", text: t("work.other") }), workGrid.chips] : null,
+        // the design page's door, also on phones where the top nav is hidden
+        work.items.some(inDesign) ? el("a", { class: "chip mono chip-link", href: "design" }, t("design.title") + " ↗") : null),
       workGrid.el));
 
     const ba = work.items.find((i) => i.section === "before-after");
@@ -356,20 +361,19 @@
     }
   }
 
-  // ---------- design: its own area and nav item, so it grows without mixing into the video work ----------
+  // ---------- design: a page of its own (design.html), so it grows without mixing into the video work ----------
   function renderDesign() {
     const host = $("#design");
+    if (!host) return;
     const items = work.items.filter(inDesign);
     host.replaceChildren();
-    host.hidden = !items.length;
-    $('.nav a[href="#design"]').hidden = !items.length;
-    if (!items.length) return;
+    document.title = `${t("design.title")} — Kelson Budin`;
     const lede = el("p", { class: "lede" });
     const g = makeGrid(items, { lede, allLede: t("design.lede") });
     host.append(el("section", { class: "sec grid", id: "design-all", "aria-label": t("design.title") },
       el("header", { class: "sec-head" },
         el("span", { class: "idx mono", "data-scene": t("nav.design") }),
-        el("h2", { class: "h2", text: t("design.title") }),
+        el("h1", { class: "h2", text: t("design.title") }),
         lede),
       g.chips ? el("div", { class: "other" }, g.chips) : null,
       g.el));
@@ -518,12 +522,13 @@
   const relayout = () => grids.forEach(layoutGrid);
   if ("ResizeObserver" in window) {
     let last = 0;
-    new ResizeObserver(() => { const w = $("#work").clientWidth; if (w !== last) { last = w; relayout(); } }).observe($("#work"));
+    new ResizeObserver(() => { const w = $("main").clientWidth; if (w !== last) { last = w; relayout(); } }).observe($("main"));
   } else addEventListener("resize", relayout);
 
   // ---------- client logos: one band under the hero, two copies of the row for a seamless loop ----------
   function renderClients() {
     const band = $("#clients"), track = $("#clients-track");
+    if (!band) return;
     const logos = (site.clients || []).filter((c) => c && c.logo);
     track.replaceChildren();
     band.hidden = !logos.length;
@@ -542,13 +547,14 @@
     track.style.animationDuration = `${Math.max(20, Math.round(span / 36))}s`;
   }
   // the band stops scrolling while it is off screen
-  if ("IntersectionObserver" in window) {
+  if ("IntersectionObserver" in window && $("#clients")) {
     const band = $("#clients");
     new IntersectionObserver(([e]) => band.classList.toggle("is-off", !e.isIntersecting)).observe(band);
   }
 
   function renderProof() {
     const host = $("#proof");
+    if (!host) return;
     const quotes = site.testimonials || [];
     host.replaceChildren();
     if (!quotes.length) { host.hidden = true; return; }
@@ -565,6 +571,7 @@
 
   function renderRates() {
     const host = $("#rates-list");
+    if (!host) return;
     host.replaceChildren(...(site.rates || []).map((r) =>
       el("div", { class: "rate" },
         el("h3", { text: L(r.title) }),
