@@ -289,6 +289,8 @@ video.loop-video.is-ready { opacity: 1; }
 .mtile .tile-media { width: 100%; height: 100%; container-type: inline-size; }
 .mtile .tile-media video, .mtile .tile-media .loop-poster { transition: transform .8s cubic-bezier(.2,.7,.2,1), opacity .45s ease; }
 .mtile .tile-media:hover video { transform: scale(1.04); }
+.mtile .tile-still { transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.mtile .tile-media:hover .tile-still { transform: scale(1.03); }
 .mtile .hud { font-size: 10px; padding: 7px 8px; }
 .mtile .cap {
   position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 2;
@@ -373,6 +375,9 @@ video.loop-video.is-ready { opacity: 1; }
 .player-stage.h video, .player-stage.h iframe { aspect-ratio: 16 / 9; }
 .player-stage.v video, .player-stage.v iframe { aspect-ratio: 9 / 16; width: auto; height: min(calc(100dvh - 60px), 900px); max-width: 100%; }
 .player.is-v { width: fit-content; }
+/* stills open whole, fitted to the screen (sizes in vw so the fit-content dialog doesn't loop on %) */
+.player.is-still { width: fit-content; }
+.player-stage img { display: block; width: auto; height: auto; max-width: min(1280px, 100vw - 2 * var(--gutter) - 3px); max-height: calc(100dvh - 60px); }
 
 /* ---------- responsive ---------- */
 @media (max-width: 1080px) {

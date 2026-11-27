@@ -16,7 +16,7 @@
       "rates.title": "Ways to work together", "rates.lede": "Monthly packages, priced per scope. No per-video bidding.",
       "rates.onCall": "Priced on the call", "rates.from": "From",
       "contact.kicker": "Contact", "contact.note": "Send the goal, the deadline and one video you like. Reply within 24h.",
-      "work.title": "Work", "work.all": "All", "work.lede": "Podcast clips, brand films, events and gaming. Tap any video to watch it with sound.", "tile.play": "▶ Play with sound", "tile.full": "Full video on YouTube ↗", "tile.videos": "videos", "tile.video": "video",
+      "work.title": "Work", "work.all": "All", "work.lede": "Podcast clips, brand films, events and gaming. Tap any video to watch it with sound.", "tile.play": "▶ Play with sound", "tile.view": "View full size", "tile.full": "Full video on YouTube ↗", "tile.videos": "videos", "tile.video": "video",
       "ba.before": "Raw", "ba.after": "Edit", "ba.sound": "Play with sound", "ba.hint": "Drag to compare",
       "proof.title": "Clients & feedback", "clients.label": "Worked with",
       "foot.tz": "Brazil · UTC−3",
@@ -38,7 +38,7 @@
       "rates.title": "Formatos de trabalho", "rates.lede": "Pacotes mensais com valor por escopo. Sem cobrança por vídeo avulso.",
       "rates.onCall": "Valor combinado na conversa", "rates.from": "A partir de",
       "contact.kicker": "Contato", "contact.note": "Mande o objetivo, o prazo e um vídeo que você curte. Respondo em até 24h.",
-      "work.title": "Trabalhos", "work.all": "Tudo", "work.lede": "Cortes de podcast, filmes de marca, eventos e games. Toque em qualquer vídeo para assistir com som.", "tile.play": "▶ Assistir com som", "tile.full": "Vídeo completo no YouTube ↗", "tile.videos": "vídeos", "tile.video": "vídeo",
+      "work.title": "Trabalhos", "work.all": "Tudo", "work.lede": "Cortes de podcast, filmes de marca, eventos e games. Toque em qualquer vídeo para assistir com som.", "tile.play": "▶ Assistir com som", "tile.view": "Ver em tamanho cheio", "tile.full": "Vídeo completo no YouTube ↗", "tile.videos": "vídeos", "tile.video": "vídeo",
       "ba.before": "Bruto", "ba.after": "Editado", "ba.sound": "Assistir com som", "ba.hint": "Arraste para comparar",
       "proof.title": "Clientes & depoimentos", "clients.label": "Trabalhei com",
       "foot.tz": "Brasil · UTC−3",
@@ -152,7 +152,9 @@
   }
 
   const LOOPS = "video.loop-video";
-  function playable(item) { return !!(item.media?.full || item.youtube); }
+  // stills (design / photo) carry media.thumb + media.image instead of a loop and a full video
+  const still = (item) => !!item.media?.image;
+  function playable(item) { return !!(item.media?.full || item.media?.image || item.youtube); }
   // the hero wall and the featured case only point at items, so everything shown up top is also in the mosaic
   const byId = (id) => work.items.find((i) => i.id === id);
 
@@ -245,27 +247,35 @@
   }
 
   // ---------- work: one organic mosaic + category filter ----------
-  const ratio = (item) => (item.format === "9:16" ? 9 / 16 : item.format === "1:1" ? 1 : 16 / 9);
+  // "9:16", "4:5", "16:9"… → width / height
+  const ratio = (item) => {
+    const [w, h] = String(item.format || "16:9").split(":").map(Number);
+    return w > 0 && h > 0 ? w / h : 16 / 9;
+  };
   let filter = "all";
   let mosaic = null;
   let featuredItem = null;
 
   function mosaicTile(item) {
-    const v = loopVideo(item.media, ratio(item));
+    const isStill = still(item);
+    const v = isStill
+      ? el("img", { class: "tile-still", src: media(item.media.thumb || item.media.image), alt: L(item.title), loading: "lazy", decoding: "async" })
+      : loopVideo(item.media, ratio(item));
     const canPlay = playable(item);
     const metric = (item.metrics || [])[0];
     const box = el(canPlay ? "button" : "div", {
       class: "tile-media",
       type: canPlay ? "button" : null,
       "data-static": canPlay ? null : true,
-      "aria-label": canPlay ? `${t("tile.play")} — ${L(item.title)}` : L(item.title)
+      "aria-label": canPlay ? `${t(isStill ? "tile.view" : "tile.play")} — ${L(item.title)}` : L(item.title)
     },
       v,
-      el("div", { class: "hud hud-top" },
+      // format / duration mean something on a video; on a poster they'd only sit on top of the art
+      isStill ? null : el("div", { class: "hud hud-top" },
         el("span", { text: item.format || "" }),
         el("span", { text: metric ? `${metric.value} ${L(metric.label)}` : item.duration || "" })),
       el("span", { class: "cap" },
-        el("b", { text: (canPlay ? "▶ " : "") + L(item.title) }),
+        el("b", { text: (canPlay && !isStill ? "▶ " : "") + L(item.title) }),
         el("small", { text: [item.client, L(item.role)].filter(Boolean).join(" · ") }))
     );
     if (canPlay) box.addEventListener("click", () => openPlayer(playlist.indexOf(item)));
@@ -274,12 +284,14 @@
     return node;
   }
 
-  // round-robin across categories so verticals and horizontals interleave in "All"
+  // round-robin across categories so verticals and horizontals interleave in "All";
+  // stills only show under their own tab (a poster can't be stretched to even out the columns)
+  const inAll = (item) => !still(item);
   function mixed(items) {
-    const groups = work.sections.map((s) => items.filter((i) => i.section === s.id)).filter((g) => g.length);
+    const groups = work.sections.map((s) => items.filter((i) => i.section === s.id && !still(i))).filter((g) => g.length);
     const out = [];
     for (let i = 0; groups.some((g) => i < g.length); i++) for (const g of groups) if (g[i]) out.push(g[i]);
-    return out;
+    return out.concat(items.filter(still));
   }
 
   function renderWork() {
@@ -294,7 +306,7 @@
       lede.textContent = sec ? L(sec.lede) : t("work.lede");
     };
     const chips = el("div", { class: "chips", role: "tablist" },
-      [{ id: "all", title: { en: t("work.all") }, n: gridItems.length }, ...cats.map((c) => ({ ...c, n: gridItems.filter((i) => i.section === c.id).length }))]
+      [{ id: "all", title: { en: t("work.all") }, n: gridItems.filter(inAll).length },...cats.map((c) => ({ ...c, n: gridItems.filter((i) => i.section === c.id).length }))]
         .map((c) => {
           const b = el("button", { class: "chip mono", type: "button", role: "tab", "aria-selected": String(filter === c.id) },
             L(c.title), el("small", { text: String(c.n).padStart(2, "0") }));
@@ -345,7 +357,8 @@
         if (t < top - 0.5) { c0 = c; top = t; }
       }
       const w = colW * span + gap * (span - 1);
-      const h = wide.has(item) ? colW * 16 / 9 : w / ratio(item);
+      // a lone vertical video gets a wider crop; a lone poster keeps its own shape
+      const h = wide.has(item) && !still(item) ? colW * 16 / 9 : w / ratio(item);
       for (let c = c0; c < c0 + span; c++) heights[c] = top + h + gap;
       return { item, c: c0, span, top, w, h };
     });
@@ -393,6 +406,13 @@
     return { e, T, chains };
   }
 
+  // stretching crops a tile (object-fit: cover): fine for a video, not for a poster,
+  // so any balance that would crop a still by more than ~8% is turned down
+  function stillsIntact(res) {
+    return res.chains.every(({ chain, a, b }) =>
+      !chain.some((o) => still(o.item)) || Math.abs(Math.log((res.T - a) / b)) < 0.08);
+  }
+
   function applyBalance(res, gap) {
     for (const { chain, a, b } of res.chains) {
       const k = (res.T - a) / b;
@@ -425,13 +445,15 @@
     if (!mosaic || !mosaic.isConnected) return;
     const W = mosaic.clientWidth;
     if (!W) return;
-    const cols = W >= 1100 ? 6 : W >= 700 ? 4 : 2;
+    // posters get bigger tiles: at most 4 across
+    const stills = filter !== "all" && work.items.some((i) => i.section === filter && still(i));
+    const cols = W >= 1100 && !stills ? 6 : W >= 700 ? 4 : 2;
     const gap = W >= 700 ? 8 : 6;
     const colW = (W - gap * (cols - 1)) / cols;
     const nodes = new Map();
     let order = [];
     for (const node of mosaic.children) {
-      const show = filter === "all" || node._item.section === filter;
+      const show = filter === "all" ? inAll(node._item) : node._item.section === filter;
       node.hidden = !show;
       if (show) { order.push(node._item); nodes.set(node._item, node); }
     }
@@ -445,7 +467,7 @@
     for (const tailOrder of permutations(order.slice(order.length - K))) {
       const tiles = place(head.concat(tailOrder), cols, colW, gap, wide);
       const res = balance(tiles, cols, gap);
-      if (res && (!best || res.e < best.res.e - 1e-6)) best = { tiles, res };
+      if (res && stillsIntact(res) && (!best || res.e < best.res.e - 1e-6)) best = { tiles, res };
       if (best && best.res.e < 1e-3) break;
     }
     const tiles = best ? best.tiles : place(order, cols, colW, gap, wide);
@@ -670,8 +692,11 @@
     stage.className = `player-stage ${vert ? "v" : "h"}`;
     dlg.classList.toggle("is-v", vert);
     $("#player-title").textContent = [L(item.title), item.client].filter(Boolean).join(" — ");
+    dlg.classList.toggle("is-still", still(item));
     let node;
-    if (item.media?.full) {
+    if (still(item)) {
+      node = el("img", { src: media(item.media.image), alt: L(item.title), decoding: "async" });
+    } else if (item.media?.full) {
       node = fullVideo(item, vert);
     } else {
       const id = ytId(item.youtube);

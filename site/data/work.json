@@ -54,6 +54,17 @@
         "en": "Intros and logo animations for brands and courses.",
         "pt": "Intros e animações de logo para marcas e cursos."
       }
+    },
+    {
+      "id": "design",
+      "title": {
+        "en": "Design & photo",
+        "pt": "Design & fotografia"
+      },
+      "lede": {
+        "en": "Sports posters and key visuals: matchdays, athletes and esports.",
+        "pt": "Pôsteres esportivos e key visuals: dia de jogo, atletas e esports."
+      }
     }
   ],
   "featured": "aftermovie-maringa",
@@ -676,6 +687,132 @@
         "full": "https://media.kelsonfilms.xyz/work/saber-pdi-logo/full.70a7b703.mp4"
       },
       "youtube": null
+    },
+    {
+      "id": "art-vini-jr",
+      "section": "design",
+      "title": {
+        "en": "Vini Jr — concept",
+        "pt": "Vini Jr — concept"
+      },
+      "format": "4:5",
+      "role": {
+        "en": "Sports poster · design",
+        "pt": "Pôster esportivo · design"
+      },
+      "metrics": [],
+      "media": {
+        "thumb": "https://media.kelsonfilms.xyz/work/art-vini-jr/thumb.dc8b1648.jpg",
+        "image": "https://media.kelsonfilms.xyz/work/art-vini-jr/image.0cae0273.jpg"
+      }
+    },
+    {
+      "id": "art-wolves",
+      "section": "design",
+      "title": {
+        "en": "Wolves",
+        "pt": "Wolves"
+      },
+      "format": "4:5",
+      "role": {
+        "en": "Sports poster · design",
+        "pt": "Pôster esportivo · design"
+      },
+      "metrics": [],
+      "media": {
+        "thumb": "https://media.kelsonfilms.xyz/work/art-wolves/thumb.525c7e04.jpg",
+        "image": "https://media.kelsonfilms.xyz/work/art-wolves/image.4b11cd55.jpg"
+      }
+    },
+    {
+      "id": "art-joao-pedro",
+      "section": "design",
+      "title": {
+        "en": "João Pedro",
+        "pt": "João Pedro"
+      },
+      "format": "4:5",
+      "role": {
+        "en": "Sports poster · design",
+        "pt": "Pôster esportivo · design"
+      },
+      "metrics": [],
+      "media": {
+        "thumb": "https://media.kelsonfilms.xyz/work/art-joao-pedro/thumb.b4ca4d70.jpg",
+        "image": "https://media.kelsonfilms.xyz/work/art-joao-pedro/image.06f64364.jpg"
+      }
+    },
+    {
+      "id": "art-loud",
+      "section": "design",
+      "title": {
+        "en": "Loud — concept",
+        "pt": "Loud — concept"
+      },
+      "format": "4:5",
+      "role": {
+        "en": "Sports poster · design",
+        "pt": "Pôster esportivo · design"
+      },
+      "metrics": [],
+      "media": {
+        "thumb": "https://media.kelsonfilms.xyz/work/art-loud/thumb.dbf643b7.jpg",
+        "image": "https://media.kelsonfilms.xyz/work/art-loud/image.5210f1cb.jpg"
+      }
+    },
+    {
+      "id": "art-yamal",
+      "section": "design",
+      "title": {
+        "en": "Yamal — concept",
+        "pt": "Yamal — concept"
+      },
+      "format": "4:5",
+      "role": {
+        "en": "Sports poster · design",
+        "pt": "Pôster esportivo · design"
+      },
+      "metrics": [],
+      "media": {
+        "thumb": "https://media.kelsonfilms.xyz/work/art-yamal/thumb.2c4625c7.jpg",
+        "image": "https://media.kelsonfilms.xyz/work/art-yamal/image.b52e7388.jpg"
+      }
+    },
+    {
+      "id": "art-lucas",
+      "section": "design",
+      "title": {
+        "en": "Lucas",
+        "pt": "Lucas"
+      },
+      "format": "4:5",
+      "role": {
+        "en": "Sports poster · design",
+        "pt": "Pôster esportivo · design"
+      },
+      "metrics": [],
+      "media": {
+        "thumb": "https://media.kelsonfilms.xyz/work/art-lucas/thumb.15907af8.jpg",
+        "image": "https://media.kelsonfilms.xyz/work/art-lucas/image.642f3d67.jpg"
+      }
+    },
+    {
+      "id": "art-brunno",
+      "section": "design",
+      "title": {
+        "en": "Brunno",
+        "pt": "Brunno"
+      },
+      "format": "4:5",
+      "role": {
+        "en": "Sports poster · design",
+        "pt": "Pôster esportivo · design"
+      },
+      "metrics": [],
+      "media": {
+        "thumb": "https://media.kelsonfilms.xyz/work/art-brunno/thumb.9b7c33b7.jpg",
+        "image": "https://media.kelsonfilms.xyz/work/art-brunno/image.a2bf6d5c.jpg"
+      }
     }
   ]
 }
