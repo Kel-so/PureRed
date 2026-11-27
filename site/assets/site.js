@@ -3,7 +3,7 @@
 
   const UI = {
     en: {
-      "nav.work": "Work", "nav.process": "Process", "nav.rates": "Rates", "nav.contact": "Contact",
+      "nav.work": "Work", "nav.design": "Design", "nav.process": "Process", "nav.rates": "Rates", "nav.contact": "Contact",
       "cta.call": "Book a 15-min call", "cta.callShort": "Book a call", "cta.work": "See the work ↓", "cta.email": "Email me",
       "hero.kicker": "Video editor", "hero.remote": "Remote", "hero.title": "Podcast clips, event films & brand edits", "scene": "Scene", "case.eyebrow": "Case in focus", "case.watch": "▶ Watch with sound", "work.other": "Other work",
       "hero.lede": "I edit podcasts, YouTube videos and brand content. You send the footage, I send back clips and episodes ready to post.",
@@ -16,7 +16,7 @@
       "rates.title": "Ways to work together", "rates.lede": "Monthly packages, priced per scope. No per-video bidding.",
       "rates.onCall": "Priced on the call", "rates.from": "From",
       "contact.kicker": "Contact", "contact.note": "Send the goal, the deadline and one video you like. Reply within 24h.",
-      "work.title": "Work", "work.all": "All", "work.lede": "Podcast clips, brand films, events and gaming. Tap any video to watch it with sound.", "tile.play": "▶ Play with sound", "tile.view": "View full size", "tile.full": "Full video on YouTube ↗", "tile.videos": "videos", "tile.video": "video",
+      "work.title": "Work", "work.all": "All", "work.lede": "Podcast clips, brand films, events and gaming. Tap any video to watch it with sound.", "tile.play": "▶ Play with sound", "tile.view": "View full size", "design.title": "Design & photo", "design.lede": "Posters, key visuals and photography.", "tile.full": "Full video on YouTube ↗", "tile.videos": "videos", "tile.video": "video",
       "ba.before": "Raw", "ba.after": "Edit", "ba.sound": "Play with sound", "ba.hint": "Drag to compare",
       "proof.title": "Clients & feedback", "clients.label": "Worked with",
       "foot.tz": "Brazil · UTC−3",
@@ -25,7 +25,7 @@
       "lang.other": "PT", "lang.label": "Mudar para português"
     },
     pt: {
-      "nav.work": "Trabalhos", "nav.process": "Processo", "nav.rates": "Formatos", "nav.contact": "Contato",
+      "nav.work": "Trabalhos", "nav.design": "Design", "nav.process": "Processo", "nav.rates": "Formatos", "nav.contact": "Contato",
       "cta.call": "Agendar conversa de 15 min", "cta.callShort": "Agendar", "cta.work": "Ver trabalhos ↓", "cta.email": "Mandar e-mail",
       "hero.kicker": "Editor de vídeo", "hero.remote": "Remoto", "hero.title": "Cortes de podcast, filmes de evento e vídeos de marca", "scene": "Cena", "case.eyebrow": "Case em destaque", "case.watch": "▶ Assistir com som", "work.other": "Outros trabalhos",
       "hero.lede": "Edito podcasts, vídeos de YouTube e conteúdo de marca. Você manda o material bruto, eu devolvo cortes e episódios prontos pra postar.",
@@ -38,7 +38,7 @@
       "rates.title": "Formatos de trabalho", "rates.lede": "Pacotes mensais com valor por escopo. Sem cobrança por vídeo avulso.",
       "rates.onCall": "Valor combinado na conversa", "rates.from": "A partir de",
       "contact.kicker": "Contato", "contact.note": "Mande o objetivo, o prazo e um vídeo que você curte. Respondo em até 24h.",
-      "work.title": "Trabalhos", "work.all": "Tudo", "work.lede": "Cortes de podcast, filmes de marca, eventos e games. Toque em qualquer vídeo para assistir com som.", "tile.play": "▶ Assistir com som", "tile.view": "Ver em tamanho cheio", "tile.full": "Vídeo completo no YouTube ↗", "tile.videos": "vídeos", "tile.video": "vídeo",
+      "work.title": "Trabalhos", "work.all": "Tudo", "work.lede": "Cortes de podcast, filmes de marca, eventos e games. Toque em qualquer vídeo para assistir com som.", "tile.play": "▶ Assistir com som", "tile.view": "Ver em tamanho cheio", "design.title": "Design & fotografia", "design.lede": "Pôsteres, key visuals e fotografia.", "tile.full": "Vídeo completo no YouTube ↗", "tile.videos": "vídeos", "tile.video": "vídeo",
       "ba.before": "Bruto", "ba.after": "Editado", "ba.sound": "Assistir com som", "ba.hint": "Arraste para comparar",
       "proof.title": "Clientes & depoimentos", "clients.label": "Trabalhei com",
       "foot.tz": "Brasil · UTC−3",
@@ -160,6 +160,7 @@
 
   // open any item in the player, even if it isn't in the current mosaic filter
   function openItem(item) {
+    playlist = (workGrid ? workGrid.playlist : []).slice();
     let i = playlist.indexOf(item);
     if (i < 0) { playlist.unshift(item); i = 0; }
     openPlayer(i);
@@ -252,11 +253,13 @@
     const [w, h] = String(item.format || "16:9").split(":").map(Number);
     return w > 0 && h > 0 ? w / h : 16 / 9;
   };
-  let filter = "all";
-  let mosaic = null;
+  // sections with "group": "design" live in their own area (nav: Design); everything else is the video work
+  const inDesign = (item) => work.sections.find((s) => s.id === item.section)?.group === "design";
+  let grids = [];
+  let workGrid = null;
   let featuredItem = null;
 
-  function mosaicTile(item) {
+  function mosaicTile(item, g) {
     const isStill = still(item);
     const v = isStill
       ? el("img", { class: "tile-still", src: media(item.media.thumb || item.media.image), alt: L(item.title), loading: "lazy", decoding: "async" })
@@ -278,60 +281,68 @@
         el("b", { text: (canPlay && !isStill ? "▶ " : "") + L(item.title) }),
         el("small", { text: [item.client, L(item.role)].filter(Boolean).join(" · ") }))
     );
-    if (canPlay) box.addEventListener("click", () => openPlayer(playlist.indexOf(item)));
+    // ← → in the player walk the grid the tile was opened from
+    if (canPlay) box.addEventListener("click", () => { playlist = g.playlist.slice(); openPlayer(playlist.indexOf(item)); });
     const node = el("article", { class: "mtile", "data-sec": item.section }, box);
     node._item = item;
     return node;
   }
 
-  // round-robin across categories so verticals and horizontals interleave in "All";
-  // stills only show under their own tab (a poster can't be stretched to even out the columns)
-  const inAll = (item) => !still(item);
+  // round-robin across categories so verticals and horizontals interleave in "All"
   function mixed(items) {
-    const groups = work.sections.map((s) => items.filter((i) => i.section === s.id && !still(i))).filter((g) => g.length);
+    const groups = work.sections.map((s) => items.filter((i) => i.section === s.id)).filter((g) => g.length);
     const out = [];
     for (let i = 0; groups.some((g) => i < g.length); i++) for (const g of groups) if (g[i]) out.push(g[i]);
-    return out.concat(items.filter(still));
+    return out;
+  }
+
+  // a filterable mosaic over `items`; the category chips only appear once there is more than one category.
+  // `lead` goes first in the player's playlist (the featured case, above the work mosaic)
+  function makeGrid(items, { lede, allLede, lead = [] }) {
+    const g = { filter: "all", lead, playlist: [] };
+    const cats = work.sections.filter((s) => items.some((i) => i.section === s.id));
+    const setLede = () => {
+      const sec = cats.find((c) => c.id === g.filter);
+      lede.textContent = sec ? L(sec.lede) : allLede;
+    };
+    g.el = el("div", { class: "mosaic" }, mixed(items).map((i) => mosaicTile(i, g)));
+    g.chips = cats.length < 2 ? null : el("div", { class: "chips", role: "tablist" },
+      [{ id: "all", title: { en: t("work.all") }, n: items.length }, ...cats.map((c) => ({ ...c, n: items.filter((i) => i.section === c.id).length }))]
+        .map((c) => {
+          const b = el("button", { class: "chip mono", type: "button", role: "tab", "aria-selected": String(g.filter === c.id) },
+            L(c.title), el("small", { text: String(c.n).padStart(2, "0") }));
+          b.addEventListener("click", () => {
+            g.filter = c.id;
+            for (const x of g.chips.children) x.setAttribute("aria-selected", String(x === b));
+            setLede();
+            // tiles glide to their new spots only on a filter change, never on resize
+            g.el.classList.add("is-anim");
+            clearTimeout(g.animEnd);
+            g.animEnd = setTimeout(() => g.el.classList.remove("is-anim"), 500);
+            layoutGrid(g);
+          });
+          return b;
+        }));
+    setLede();
+    grids.push(g);
+    return g;
   }
 
   function renderWork() {
     const host = $("#work");
     host.replaceChildren();
     featuredItem = work.featured ? byId(work.featured) : null;
-    const gridItems = work.items.filter((i) => i.section !== "before-after" && i !== featuredItem);
-    const cats = work.sections.filter((s) => s.id !== "before-after" && gridItems.some((i) => i.section === s.id));
+    const gridItems = work.items.filter((i) => i.section !== "before-after" && i !== featuredItem && !inDesign(i));
     const lede = el("p", { class: "lede" });
-    const setLede = () => {
-      const sec = cats.find((c) => c.id === filter);
-      lede.textContent = sec ? L(sec.lede) : t("work.lede");
-    };
-    const chips = el("div", { class: "chips", role: "tablist" },
-      [{ id: "all", title: { en: t("work.all") }, n: gridItems.filter(inAll).length },...cats.map((c) => ({ ...c, n: gridItems.filter((i) => i.section === c.id).length }))]
-        .map((c) => {
-          const b = el("button", { class: "chip mono", type: "button", role: "tab", "aria-selected": String(filter === c.id) },
-            L(c.title), el("small", { text: String(c.n).padStart(2, "0") }));
-          b.addEventListener("click", () => {
-            filter = c.id;
-            for (const x of chips.children) x.setAttribute("aria-selected", String(x === b));
-            setLede();
-            // tiles glide to their new spots only on a filter change, never on resize
-            mosaic.classList.add("is-anim");
-            clearTimeout(mosaic.animEnd);
-            mosaic.animEnd = setTimeout(() => mosaic.classList.remove("is-anim"), 500);
-            layoutMosaic();
-          });
-          return b;
-        }));
-    setLede();
-    mosaic = el("div", { class: "mosaic" }, mixed(gridItems).map(mosaicTile));
+    workGrid = makeGrid(gridItems, { lede, allLede: t("work.lede"), lead: featuredItem && playable(featuredItem) ? [featuredItem] : [] });
     host.append(el("section", { class: "sec grid", id: "work-all", "aria-label": t("work.title") },
       el("header", { class: "sec-head" },
         el("span", { class: "idx mono", "data-scene": t("nav.work") }),
         el("h2", { class: "h2", text: t("work.title") }),
         lede),
       featuredItem ? caseBlock(featuredItem) : null,
-      el("div", { class: "other" }, el("span", { class: "mono other-label", text: t("work.other") }), chips),
-      mosaic));
+      workGrid.chips ? el("div", { class: "other" }, el("span", { class: "mono other-label", text: t("work.other") }), workGrid.chips) : null,
+      workGrid.el));
 
     const ba = work.items.find((i) => i.section === "before-after");
     const baSec = work.sections.find((s) => s.id === "before-after");
@@ -343,6 +354,25 @@
           el("p", { class: "lede", text: L(baSec.lede) })),
         beforeAfter(ba)));
     }
+  }
+
+  // ---------- design: its own area and nav item, so it grows without mixing into the video work ----------
+  function renderDesign() {
+    const host = $("#design");
+    const items = work.items.filter(inDesign);
+    host.replaceChildren();
+    host.hidden = !items.length;
+    $('.nav a[href="#design"]').hidden = !items.length;
+    if (!items.length) return;
+    const lede = el("p", { class: "lede" });
+    const g = makeGrid(items, { lede, allLede: t("design.lede") });
+    host.append(el("section", { class: "sec grid", id: "design-all", "aria-label": t("design.title") },
+      el("header", { class: "sec-head" },
+        el("span", { class: "idx mono", "data-scene": t("nav.design") }),
+        el("h2", { class: "h2", text: t("design.title") }),
+        lede),
+      g.chips ? el("div", { class: "other" }, g.chips) : null,
+      g.el));
   }
 
   // column masonry: verticals take 1 column, horizontals 2; each tile drops into the
@@ -441,22 +471,22 @@
       for (const rest of permutations(arr.slice(0, i).concat(arr.slice(i + 1)))) yield [arr[i], ...rest];
   }
 
-  function layoutMosaic() {
-    if (!mosaic || !mosaic.isConnected) return;
+  function layoutGrid(g) {
+    const mosaic = g.el;
+    if (!mosaic.isConnected) return;
     const W = mosaic.clientWidth;
     if (!W) return;
-    // posters get bigger tiles: at most 4 across
-    const stills = filter !== "all" && work.items.some((i) => i.section === filter && still(i));
-    const cols = W >= 1100 && !stills ? 6 : W >= 700 ? 4 : 2;
-    const gap = W >= 700 ? 8 : 6;
-    const colW = (W - gap * (cols - 1)) / cols;
     const nodes = new Map();
     let order = [];
     for (const node of mosaic.children) {
-      const show = filter === "all" ? inAll(node._item) : node._item.section === filter;
+      const show = g.filter === "all" || node._item.section === g.filter;
       node.hidden = !show;
       if (show) { order.push(node._item); nodes.set(node._item, node); }
     }
+    // posters get bigger tiles: at most 4 across
+    const cols = W >= 1100 && !order.every(still) ? 6 : W >= 700 ? 4 : 2;
+    const gap = W >= 700 ? 8 : 6;
+    const colW = (W - gap * (cols - 1)) / cols;
     const wide = new Set();
     if (cols === 2) order = pairUp(order, wide);
 
@@ -482,10 +512,10 @@
       bottom = Math.max(bottom, t.top + t.h);
     }
     mosaic.style.height = `${bottom}px`;
-    playlist = (featuredItem && playable(featuredItem) ? [featuredItem] : []).concat(tiles.map((t) => t.item));
+    g.playlist = g.lead.concat(tiles.map((t) => t.item).filter(playable));
   }
 
-  const relayout = () => layoutMosaic();
+  const relayout = () => grids.forEach(layoutGrid);
   if ("ResizeObserver" in window) {
     let last = 0;
     new ResizeObserver(() => { const w = $("#work").clientWidth; if (w !== last) { last = w; relayout(); } }).observe($("#work"));
@@ -577,6 +607,7 @@
 
   function render() {
     playlist = [];
+    grids = [];
     pendingLoops = [];
     for (const v of document.querySelectorAll(LOOPS)) unload(v);
     nearObserver && nearObserver.disconnect();
@@ -585,13 +616,14 @@
     renderWall();
     renderClients();
     renderWork();
+    renderDesign();
     relayout();
     armLoops();
     renderProof();
     renderRates();
     wireContact();
     // "Scene 01 — Work", "Scene 02 — How it works"… across every section head
-    const heads = [...document.querySelectorAll("#work .idx, #proof .idx, #process .idx, #rates .idx, #contact .idx")]
+    const heads = [...document.querySelectorAll("#work .idx, #design .idx, #proof .idx, #process .idx, #rates .idx, #contact .idx")]
       .filter((x) => !x.closest("[hidden]"));
     heads.forEach((x, i) => {
       const label = x.dataset.scene || x.closest("section").querySelector(".h2, .kicker")?.textContent || "";

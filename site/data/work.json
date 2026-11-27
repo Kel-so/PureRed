@@ -56,14 +56,15 @@
       }
     },
     {
-      "id": "design",
+      "id": "posters",
+      "group": "design",
       "title": {
-        "en": "Design & photo",
-        "pt": "Design & fotografia"
+        "en": "Sports posters",
+        "pt": "Pôsteres esportivos"
       },
       "lede": {
-        "en": "Sports posters and key visuals: matchdays, athletes and esports.",
-        "pt": "Pôsteres esportivos e key visuals: dia de jogo, atletas e esports."
+        "en": "Matchday posters and key visuals for athletes, clubs and esports.",
+        "pt": "Pôsteres de dia de jogo e key visuals para atletas, clubes e esports."
       }
     }
   ],
@@ -690,7 +691,7 @@
     },
     {
       "id": "art-vini-jr",
-      "section": "design",
+      "section": "posters",
       "title": {
         "en": "Vini Jr — concept",
         "pt": "Vini Jr — concept"
@@ -708,7 +709,7 @@
     },
     {
       "id": "art-wolves",
-      "section": "design",
+      "section": "posters",
       "title": {
         "en": "Wolves",
         "pt": "Wolves"
@@ -726,7 +727,7 @@
     },
     {
       "id": "art-joao-pedro",
-      "section": "design",
+      "section": "posters",
       "title": {
         "en": "João Pedro",
         "pt": "João Pedro"
@@ -744,7 +745,7 @@
     },
     {
       "id": "art-loud",
-      "section": "design",
+      "section": "posters",
       "title": {
         "en": "Loud — concept",
         "pt": "Loud — concept"
@@ -762,7 +763,7 @@
     },
     {
       "id": "art-yamal",
-      "section": "design",
+      "section": "posters",
       "title": {
         "en": "Yamal — concept",
         "pt": "Yamal — concept"
@@ -780,7 +781,7 @@
     },
     {
       "id": "art-lucas",
-      "section": "design",
+      "section": "posters",
       "title": {
         "en": "Lucas",
         "pt": "Lucas"
@@ -798,7 +799,7 @@
     },
     {
       "id": "art-brunno",
-      "section": "design",
+      "section": "posters",
       "title": {
         "en": "Brunno",
         "pt": "Brunno"
