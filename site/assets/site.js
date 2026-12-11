@@ -32,6 +32,7 @@
       "about.title": "Sobre",
       "about.p1": "Sou Kelson Budin, filmmaker e editor de vídeo em Londrina. Gravo e edito podcasts, eventos e vídeos para marcas, e faço edição remota em português e inglês a partir do material bruto do cliente.",
       "about.p2": "Trabalho com projetos avulsos e pacotes mensais de edição, sempre com escopo e valor por escrito antes de começar. Respondo todo briefing em até 24h.",
+      "about.p3": "[COMPLETAR: um parágrafo seu — desde quando trabalha com vídeo, como gosta de trabalhar, o que diferencia o seu trabalho]",
       "faq.title": "Perguntas frequentes", "faq.fallback": "Me chama no WhatsApp que eu te explico.",
       "contact.kicker": "Contato", "contact.title": "Vamos falar do seu vídeo?", "contact.note": "Mande a data, a cidade e o tipo de vídeo. Respondo em até 24h.", "contact.email": "E-mail",
       "ba.before": "Bruto", "ba.after": "Editado", "ba.sound": "Assistir com som", "ba.hint": "Arraste para comparar",
@@ -71,6 +72,7 @@
       "about.title": "About",
       "about.p1": "I'm Kelson Budin, a filmmaker and video editor based in Londrina, Brazil. I film and edit podcasts, events and brand videos, and I edit remotely in English and Portuguese from the client's raw footage.",
       "about.p2": "I take one-off projects and monthly editing packages, always with scope and price in writing before anything starts. I reply to every brief within 24h.",
+      "about.p3": "[COMPLETAR: the same paragraph in English]",
       "faq.title": "FAQ", "faq.fallback": "Message me on WhatsApp and I'll walk you through it.",
       "contact.kicker": "Contact", "contact.title": "Let's talk about your video", "contact.note": "Send the date, the city and the type of video. I reply within 24h.", "contact.email": "Email",
       "ba.before": "Raw", "ba.after": "Edit", "ba.sound": "Play with sound", "ba.hint": "Drag to compare",
@@ -676,7 +678,11 @@
   function applyStatic() {
     document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
     if (!document.body.dataset.page) document.title = t("title.home");
-    for (const n of document.querySelectorAll("[data-i18n]")) n.textContent = t(n.dataset.i18n);
+    for (const n of document.querySelectorAll("[data-i18n]")) {
+      const text = t(n.dataset.i18n);
+      n.textContent = text;
+      n.hidden = !filled(text);
+    }
     const btn = $("[data-lang-toggle]");
     btn.textContent = t("lang.other");
     btn.setAttribute("aria-label", t("lang.label"));
