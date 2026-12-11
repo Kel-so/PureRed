@@ -3,10 +3,16 @@
   "name": "Kelson Budin",
   "brand": "PureRed",
   "email": "kelsonfilms.contact@gmail.com",
-  "booking": null,
+  "instagram": "kelsonbudin",
   "whatsapp": "5514991223598",
+  "whatsapp_confirmar": "[COMPLETAR: confirmar se 5514991223598 é o seu WhatsApp — todos os botões de orçamento usam este número]",
   "timezone": "UTC−3",
-  "links": [],
+  "links": [
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/kelsonbudin/"
+    }
+  ],
   "clients": [
     {
       "name": "Granja 360 Podcast",
@@ -95,64 +101,175 @@
     }
   ],
   "testimonials": [],
-  "rates": [
+  "packages": [
     {
-      "id": "clips",
-      "price": null,
+      "id": "avulso",
       "title": {
-        "en": "Clip retainer",
-        "pt": "Pacote mensal de cortes"
+        "pt": "Projeto avulso",
+        "en": "Single project"
       },
-      "scope": {
-        "en": [
-          "8–16 vertical clips per month",
-          "Captions, reframing, sound design",
-          "Hook-first structure, delivered in weekly batches"
-        ],
+      "for": {
+        "pt": "Para um vídeo ou uma entrega pontual: um lançamento, um vídeo para a marca, um episódio ou um corte.",
+        "en": "For one video or a one-off delivery: a launch, a brand video, an episode or a clip."
+      },
+      "includes": {
         "pt": [
-          "8 a 16 cortes verticais por mês",
-          "Legendas, reenquadramento, sound design",
-          "Estrutura com gancho no início, entregas em lotes semanais"
+          "Captação + edição, ou só a edição do seu material bruto",
+          "Escopo, prazo e valor por escrito antes de começar",
+          "Revisão por link com marcações de tempo",
+          "Entrega em 16:9, 9:16 ou 1:1, com legenda queimada ou SRT"
+        ],
+        "en": [
+          "Filming + editing, or just editing your raw footage",
+          "Scope, schedule and price in writing before anything starts",
+          "Review on a link with time-stamped notes",
+          "Delivery in 16:9, 9:16 or 1:1, captions burned in or as SRT"
         ]
       }
     },
     {
-      "id": "episode",
-      "price": null,
+      "id": "evento",
       "title": {
-        "en": "Episode package",
-        "pt": "Pacote por episódio"
+        "pt": "Cobertura de evento",
+        "en": "Event coverage"
       },
-      "scope": {
-        "en": [
-          "Full episode edit for YouTube",
-          "4–6 clips cut from the same episode",
-          "Thumbnail frame + chapter markers"
-        ],
+      "for": {
+        "pt": "Para eventos, encontros, festas e competições em Londrina e região.",
+        "en": "For events, meetups, parties and competitions in and around Londrina, Brazil."
+      },
+      "includes": {
         "pt": [
-          "Episódio completo editado para o YouTube",
-          "4 a 6 cortes do mesmo episódio",
-          "Frame de thumbnail + capítulos"
+          "Captação no dia do evento",
+          "Filme do evento editado nos formatos que você precisar (16:9, 9:16 ou 1:1)",
+          "Same day edit — vídeo editado no mesmo dia, quando combinado no escopo",
+          "[COMPLETAR: horas de cobertura e quantidade de vídeos que você costuma entregar, se quiser mostrar]"
+        ],
+        "en": [
+          "Filming on the day of the event",
+          "Edited event film in the formats you need (16:9, 9:16 or 1:1)",
+          "Same-day edit — cut and delivered on the day, when agreed in the scope",
+          "[COMPLETAR: hours of coverage and number of videos you usually deliver, if you want to show it]"
         ]
       }
     },
     {
-      "id": "project",
-      "price": null,
+      "id": "mensal",
       "title": {
-        "en": "Single project",
-        "pt": "Projeto avulso"
+        "pt": "Pacote mensal de edição",
+        "en": "Monthly editing package"
       },
-      "scope": {
-        "en": [
-          "Brand film, launch video or event recap",
-          "You send the footage, I deliver every format",
-          "Revision rounds defined up front"
-        ],
+      "for": {
+        "pt": "Para podcasts, criadores e marcas que publicam toda semana e já têm o material gravado.",
+        "en": "For podcasts, creators and brands that post every week and already have the footage."
+      },
+      "includes": {
         "pt": [
-          "Filme de marca, lançamento ou recap de evento",
-          "Você manda o material, eu entrego todos os formatos",
-          "Rodadas de revisão definidas no escopo"
+          "Cortes de podcast, Reels e vídeos para marcas a partir do seu material bruto",
+          "Quantidade de vídeos por mês definida no escopo",
+          "Revisão por link com marcações de tempo",
+          "Legenda queimada ou SRT; 16:9, 9:16 e 1:1",
+          "[COMPLETAR: quantidade típica de vídeos por mês, se quiser mostrar]"
+        ],
+        "en": [
+          "Podcast clips, Reels and brand videos from your raw footage",
+          "Number of videos per month set in the scope",
+          "Review on a link with time-stamped notes",
+          "Captions burned in or as SRT; 16:9, 9:16 and 1:1",
+          "[COMPLETAR: typical number of videos per month, if you want to show it]"
+        ]
+      }
+    }
+  ],
+  "faq": [
+    {
+      "q": {
+        "pt": "Você atende fora de Londrina?",
+        "en": "Do you work outside Londrina?"
+      },
+      "a": {
+        "pt": [
+          "A edição remota atende qualquer cidade ou país, em português ou inglês.",
+          "[COMPLETAR: se faz captação fora de Londrina e região e como cobra o deslocamento]"
+        ],
+        "en": [
+          "Remote editing works for any city or country, in English or Portuguese.",
+          "[COMPLETAR: whether you film outside Londrina and how travel is charged]"
+        ]
+      }
+    },
+    {
+      "q": {
+        "pt": "Preciso ter equipamento?",
+        "en": "Do I need my own equipment?"
+      },
+      "a": {
+        "pt": [
+          "Para a edição remota, você só precisa do material já gravado.",
+          "[COMPLETAR: na captação, o que você leva (câmera, áudio, luz) e o que o cliente precisa providenciar]"
+        ],
+        "en": [
+          "For remote editing, all you need is the footage you already shot.",
+          "[COMPLETAR: for filming, what you bring (camera, audio, lights) and what the client needs to provide]"
+        ]
+      }
+    },
+    {
+      "q": {
+        "pt": "Como recebo os arquivos?",
+        "en": "How do I get the files?"
+      },
+      "a": {
+        "pt": [
+          "Você revisa o vídeo num link com comentários marcados no tempo e recebe os arquivos finais nos formatos combinados: 16:9, 9:16 ou 1:1, com legenda queimada ou arquivo SRT.",
+          "[COMPLETAR: por onde envia os arquivos finais (Google Drive, WeTransfer…) e por quanto tempo ficam disponíveis]"
+        ],
+        "en": [
+          "You review the video on a link with time-stamped notes and get the final files in the agreed formats: 16:9, 9:16 or 1:1, captions burned in or as an SRT file.",
+          "[COMPLETAR: how you send the final files (Google Drive, WeTransfer…) and how long they stay available]"
+        ]
+      }
+    },
+    {
+      "q": {
+        "pt": "Quantas revisões estão incluídas?",
+        "en": "How many revisions are included?"
+      },
+      "a": {
+        "pt": [
+          "As rodadas de revisão ficam definidas no escopo, por escrito, antes de começar.",
+          "[COMPLETAR: quantas rodadas costumam estar incluídas]"
+        ],
+        "en": [
+          "Revision rounds are set in the scope, in writing, before anything starts.",
+          "[COMPLETAR: how many rounds are usually included]"
+        ]
+      }
+    },
+    {
+      "q": {
+        "pt": "Você emite nota fiscal?",
+        "en": "Do you issue invoices?"
+      },
+      "a": {
+        "pt": [
+          "[COMPLETAR: se emite nota fiscal e de que tipo]"
+        ],
+        "en": [
+          "[COMPLETAR: whether you issue invoices and which kind]"
+        ]
+      }
+    },
+    {
+      "q": {
+        "pt": "Como funciona o pagamento?",
+        "en": "How does payment work?"
+      },
+      "a": {
+        "pt": [
+          "[COMPLETAR: formas de pagamento, entrada/sinal e prazo do restante]"
+        ],
+        "en": [
+          "[COMPLETAR: payment methods, deposit and when the rest is due]"
         ]
       }
     }

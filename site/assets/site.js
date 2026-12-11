@@ -1,50 +1,85 @@
 (() => {
   "use strict";
 
+  // Portuguese is the main language; English is the alternative (EN button or ?lang=en).
   const UI = {
-    en: {
-      "nav.work": "Work", "nav.design": "Design", "nav.process": "Process", "nav.rates": "Rates", "nav.contact": "Contact",
-      "cta.call": "Book a 15-min call", "cta.callShort": "Book a call", "cta.work": "See the work ↓", "cta.email": "Email me",
-      "hero.kicker": "Video editor", "hero.remote": "Remote", "hero.title": "Podcast clips, event films & brand edits", "scene": "Scene", "case.eyebrow": "Case in focus", "case.watch": "▶ Watch with sound", "work.other": "Other work",
-      "hero.lede": "I edit podcasts, YouTube videos and brand content. You send the footage, I send back clips and episodes ready to post.",
-      "fact.reply": "reply to every brief", "fact.tz": "from US Eastern working hours", "fact.lang": "fluent in both",
-      "process.title": "How it works",
-      "step1.t": "Brief", "step1.d": "You send the goal, the deadline and a reference you like. I reply within 24h with the questions that matter.",
-      "step2.t": "Scope", "step2.d": "Deliverables, schedule and price in writing before anything starts.",
-      "step3.t": "Edit", "step3.d": "You review cuts on a timestamped link. Revision rounds are defined up front.",
-      "step4.t": "Delivery", "step4.d": "Every format you need: 16:9, 9:16, 1:1, captions burned in or as SRT.",
-      "rates.title": "Ways to work together", "rates.lede": "Monthly packages, priced per scope. No per-video bidding.",
-      "rates.onCall": "Priced on the call", "rates.from": "From",
-      "contact.kicker": "Contact", "contact.note": "Send the goal, the deadline and one video you like. Reply within 24h.",
-      "work.title": "Work", "work.all": "All", "work.lede": "Podcast clips, brand films, events and gaming. Tap any video to watch it with sound.", "tile.play": "▶ Play with sound", "tile.view": "View full size", "design.title": "Design & photo", "design.lede": "Posters, key visuals and photography.", "tile.full": "Full video on YouTube ↗", "tile.videos": "videos", "tile.video": "video",
-      "ba.before": "Raw", "ba.after": "Edit", "ba.sound": "Play with sound", "ba.hint": "Drag to compare",
-      "proof.title": "Clients & feedback", "clients.label": "Worked with",
-      "foot.tz": "Brazil · UTC−3",
-      "mail.subject": "Video editing — 15-min call",
-      "mail.body": "Hi Kelson,\n\nWhat I need edited:\nHow often / how many:\nDeadline:\nA video I like:\n",
-      "lang.other": "PT", "lang.label": "Mudar para português"
-    },
     pt: {
-      "nav.work": "Trabalhos", "nav.design": "Design", "nav.process": "Processo", "nav.rates": "Formatos", "nav.contact": "Contato",
-      "cta.call": "Agendar conversa de 15 min", "cta.callShort": "Agendar", "cta.work": "Ver trabalhos ↓", "cta.email": "Mandar e-mail",
-      "hero.kicker": "Editor de vídeo", "hero.remote": "Remoto", "hero.title": "Cortes de podcast, filmes de evento e vídeos de marca", "scene": "Cena", "case.eyebrow": "Case em destaque", "case.watch": "▶ Assistir com som", "work.other": "Outros trabalhos",
-      "hero.lede": "Edito podcasts, vídeos de YouTube e conteúdo de marca. Você manda o material bruto, eu devolvo cortes e episódios prontos pra postar.",
-      "fact.reply": "resposta a todo briefing", "fact.tz": "do horário comercial da costa leste dos EUA", "fact.lang": "fluente nos dois",
-      "process.title": "Como funciona",
-      "step1.t": "Briefing", "step1.d": "Você manda o objetivo, o prazo e uma referência. Respondo em até 24h com as perguntas que importam.",
+      "nav.services": "Serviços", "nav.work": "Trabalhos", "nav.design": "Design", "nav.process": "Como funciona", "nav.rates": "Pacotes", "nav.faq": "FAQ", "nav.contact": "Contato",
+      "loading": "Carregando",
+      "cta.quote": "Pedir orçamento no WhatsApp", "cta.quoteShort": "Orçamento", "cta.quoteCard": "Pedir orçamento", "cta.work": "Ver trabalhos", "fab": "Orçamento",
+      "wa.msg": "Olá Kelson, quero um orçamento de captação/edição. Data, cidade e tipo de vídeo:",
+      "hero.kicker": "Filmmaker e editor de vídeo · Londrina e remoto",
+      "hero.title": "Captação e edição de vídeo",
+      "hero.sub": "para podcasts, eventos e marcas. Gravo em Londrina e região e edito remoto, em português ou inglês.",
+      "fact.reply": "resposta a todo briefing", "fact.where": "captação em Londrina e região", "fact.remote": "edição remota em português e inglês",
+      "clients.label": "Trabalhei com",
+      "services.title": "Serviços", "services.lede": "Duas frentes: gravo e edito em Londrina e região, ou edito o material que você já tem, de qualquer lugar.",
+      "svc1.tag": "Londrina e região · presencial", "svc1.t": "Captação + edição", "svc1.d": "Eu vou até você, gravo e entrego o vídeo editado, pronto para postar.",
+      "svc1.l1": "Podcasts: gravação do episódio e cortes para as redes", "svc1.l2": "Eventos: cobertura, aftermovie e same day edit", "svc1.l3": "Marcas: vídeos para redes sociais, lançamentos e produto",
+      "svc2.tag": "De qualquer lugar · PT / EN", "svc2.t": "Edição remota", "svc2.d": "Você já tem o material bruto: eu edito e devolvo pronto para postar, em português ou inglês.",
+      "svc2.l1": "Cortes de podcast para Reels, Shorts e TikTok", "svc2.l2": "Edição de reels e vídeos curtos", "svc2.l3": "Vídeos para marcas a partir do seu material", "svc2.l4": "16:9, 9:16 e 1:1, com legenda queimada ou SRT",
+      "work.title": "Trabalhos", "work.all": "Tudo", "work.other": "Categorias", "work.lede": "Podcasts, eventos, marcas e esporte. Toque em qualquer vídeo para assistir com som.",
+      "scene": "Cena", "case.eyebrow": "Case em destaque", "case.watch": "▶ Assistir com som", "tile.play": "▶ Assistir com som", "tile.view": "Ver em tamanho cheio",
+      "design.title": "Design & fotografia", "design.lede": "Pôsteres, key visuals e fotografia.",
+      "process.title": "Como funciona", "process.lede": "Respondo todo briefing em até 24h. Nada começa sem escopo e valor por escrito.",
+      "step1.t": "Brief", "step1.d": "Você conta o objetivo, a data ou o prazo e manda uma referência de que gosta. Respondo em até 24h.",
       "step2.t": "Escopo", "step2.d": "Entregas, cronograma e valor por escrito antes de começar.",
-      "step3.t": "Edição", "step3.d": "Você revisa os cortes num link com comentários por timecode. Rodadas de revisão definidas no escopo.",
-      "step4.t": "Entrega", "step4.d": "Todos os formatos que precisar: 16:9, 9:16, 1:1, legenda embutida ou em SRT.",
-      "rates.title": "Formatos de trabalho", "rates.lede": "Pacotes mensais com valor por escopo. Sem cobrança por vídeo avulso.",
-      "rates.onCall": "Valor combinado na conversa", "rates.from": "A partir de",
-      "contact.kicker": "Contato", "contact.note": "Mande o objetivo, o prazo e um vídeo que você curte. Respondo em até 24h.",
-      "work.title": "Trabalhos", "work.all": "Tudo", "work.lede": "Cortes de podcast, filmes de marca, eventos e games. Toque em qualquer vídeo para assistir com som.", "tile.play": "▶ Assistir com som", "tile.view": "Ver em tamanho cheio", "design.title": "Design & fotografia", "design.lede": "Pôsteres, key visuals e fotografia.", "tile.full": "Vídeo completo no YouTube ↗", "tile.videos": "vídeos", "tile.video": "vídeo",
+      "step3.t": "Gravação ou edição", "step3.d": "Na captação, gravo no local combinado. Na edição remota, trabalho a partir do material bruto que você enviar.",
+      "step4.t": "Revisão", "step4.d": "Você revisa num link com comentários marcados no tempo do vídeo. As rodadas de revisão ficam definidas no escopo.",
+      "step5.t": "Entrega", "step5.d": "Nos formatos que você precisar: 16:9, 9:16 e 1:1, com legenda queimada ou arquivo SRT.",
+      "rates.title": "Pacotes", "rates.lede": "Sem preço de tabela: o valor sai do escopo, por escrito, antes de começar. Projetos avulsos e pacotes mensais.",
+      "rates.for": "Para quem é", "rates.includes": "O que normalmente inclui", "rates.price": "Valor por escopo",
+      "about.title": "Sobre",
+      "about.p1": "Sou Kelson Budin, filmmaker e editor de vídeo em Londrina. Gravo e edito podcasts, eventos e vídeos para marcas, e faço edição remota em português e inglês a partir do material bruto do cliente.",
+      "about.p2": "Trabalho com projetos avulsos e pacotes mensais de edição, sempre com escopo e valor por escrito antes de começar. Respondo todo briefing em até 24h.",
+      "faq.title": "Perguntas frequentes", "faq.fallback": "Me chama no WhatsApp que eu te explico.",
+      "contact.kicker": "Contato", "contact.title": "Vamos falar do seu vídeo?", "contact.note": "Mande a data, a cidade e o tipo de vídeo. Respondo em até 24h.", "contact.email": "E-mail",
       "ba.before": "Bruto", "ba.after": "Editado", "ba.sound": "Assistir com som", "ba.hint": "Arraste para comparar",
-      "proof.title": "Clientes & depoimentos", "clients.label": "Trabalhei com",
-      "foot.tz": "Brasil · UTC−3",
-      "mail.subject": "Edição de vídeo — conversa de 15 min",
-      "mail.body": "Oi Kelson,\n\nO que preciso editar:\nFrequência / quantidade:\nPrazo:\nUm vídeo de referência:\n",
+      "proof.title": "Clientes & depoimentos",
+      "foot.tz": "Londrina · Brasil · UTC−3",
+      "mail.subject": "Orçamento de vídeo",
+      "mail.body": "Olá Kelson,\n\nTipo de vídeo:\nData:\nCidade:\nUma referência de que gosto:\n",
+      "title.home": "Kelson Budin | Filmmaker e editor de vídeo em Londrina",
       "lang.other": "EN", "lang.label": "Switch to English"
+    },
+    en: {
+      "nav.services": "Services", "nav.work": "Work", "nav.design": "Design", "nav.process": "How it works", "nav.rates": "Packages", "nav.faq": "FAQ", "nav.contact": "Contact",
+      "loading": "Loading",
+      "cta.quote": "Get a quote on WhatsApp", "cta.quoteShort": "Get a quote", "cta.quoteCard": "Get a quote", "cta.work": "See the work", "fab": "Quote",
+      "wa.msg": "Hi Kelson, I'd like a quote for video production/editing. Date, city and type of video:",
+      "hero.kicker": "Filmmaker & video editor · Londrina, Brazil & remote",
+      "hero.title": "Video production & editing",
+      "hero.sub": "for podcasts, events and brands. I film in and around Londrina, Brazil, and edit remotely in English or Portuguese.",
+      "fact.reply": "reply to every brief", "fact.where": "on-site filming in Londrina, Brazil", "fact.remote": "remote editing in English and Portuguese",
+      "clients.label": "Worked with",
+      "services.title": "Services", "services.lede": "Two ways to work: I film and edit in and around Londrina, or I edit the footage you already have, wherever you are.",
+      "svc1.tag": "Londrina, Brazil · on site", "svc1.t": "Filming + editing", "svc1.d": "I come to you, film it and deliver the edited video, ready to post.",
+      "svc1.l1": "Podcasts: filming the episode and clips for social", "svc1.l2": "Events: coverage, aftermovie and same-day edit", "svc1.l3": "Brands: social videos, launches and product",
+      "svc2.tag": "Anywhere · EN / PT", "svc2.t": "Remote editing", "svc2.d": "You already have the raw footage: I edit it and send it back ready to post, in English or Portuguese.",
+      "svc2.l1": "Podcast clips for Reels, Shorts and TikTok", "svc2.l2": "Reels and short-form editing", "svc2.l3": "Brand videos from your footage", "svc2.l4": "16:9, 9:16 and 1:1, captions burned in or as SRT",
+      "work.title": "Work", "work.all": "All", "work.other": "Categories", "work.lede": "Podcasts, events, brands and sports. Tap any video to watch it with sound.",
+      "scene": "Scene", "case.eyebrow": "Case in focus", "case.watch": "▶ Watch with sound", "tile.play": "▶ Play with sound", "tile.view": "View full size",
+      "design.title": "Design & photo", "design.lede": "Posters, key visuals and photography.",
+      "process.title": "How it works", "process.lede": "I reply to every brief within 24h. Nothing starts without scope and price in writing.",
+      "step1.t": "Brief", "step1.d": "You tell me the goal, the date or deadline and send a reference you like. I reply within 24h.",
+      "step2.t": "Scope", "step2.d": "Deliverables, schedule and price in writing before anything starts.",
+      "step3.t": "Filming or editing", "step3.d": "On-site jobs, I film at the agreed location. Remote jobs, I work from the raw footage you send.",
+      "step4.t": "Review", "step4.d": "You review on a link with time-stamped notes. Revision rounds are set in the scope.",
+      "step5.t": "Delivery", "step5.d": "In the formats you need: 16:9, 9:16 and 1:1, captions burned in or as an SRT file.",
+      "rates.title": "Packages", "rates.lede": "No price list: the price comes from the scope, in writing, before anything starts. One-off projects and monthly packages.",
+      "rates.for": "Who it's for", "rates.includes": "What it usually includes", "rates.price": "Priced per scope",
+      "about.title": "About",
+      "about.p1": "I'm Kelson Budin, a filmmaker and video editor based in Londrina, Brazil. I film and edit podcasts, events and brand videos, and I edit remotely in English and Portuguese from the client's raw footage.",
+      "about.p2": "I take one-off projects and monthly editing packages, always with scope and price in writing before anything starts. I reply to every brief within 24h.",
+      "faq.title": "FAQ", "faq.fallback": "Message me on WhatsApp and I'll walk you through it.",
+      "contact.kicker": "Contact", "contact.title": "Let's talk about your video", "contact.note": "Send the date, the city and the type of video. I reply within 24h.", "contact.email": "Email",
+      "ba.before": "Raw", "ba.after": "Edit", "ba.sound": "Play with sound", "ba.hint": "Drag to compare",
+      "proof.title": "Clients & feedback",
+      "foot.tz": "Londrina · Brazil · UTC−3",
+      "mail.subject": "Video quote",
+      "mail.body": "Hi Kelson,\n\nType of video:\nDate:\nCity:\nA reference I like:\n",
+      "title.home": "Kelson Budin | Filmmaker & video editor in Londrina, Brazil",
+      "lang.other": "PT", "lang.label": "Mudar para português"
     }
   };
 
@@ -79,10 +114,12 @@
     const q = new URLSearchParams(location.search).get("lang");
     if (q === "pt" || q === "en") { try { localStorage.setItem("lang", q); } catch (e) {} return q; }
     try { const s = localStorage.getItem("lang"); if (s === "pt" || s === "en") return s; } catch (e) {}
-    return (navigator.language || "").toLowerCase().startsWith("pt") ? "pt" : "en";
+    return "pt";
   }
-  const t = (key) => UI[lang][key] ?? UI.en[key] ?? key;
-  const L = (obj) => (obj && typeof obj === "object" ? obj[lang] ?? obj.en : obj) ?? "";
+  const t = (key) => UI[lang][key] ?? UI.pt[key] ?? key;
+  // content still waiting for Kelson ("[COMPLETAR: …]" in the data) never reaches the page
+  const filled = (s) => !!s && !String(s).includes("[COMPLETAR");
+  const L = (obj) => (obj && typeof obj === "object" ? obj[lang] ?? obj.pt ?? obj.en : obj) ?? "";
   const media = (path) => (!path ? null : /^https?:\/\//.test(path) ? path : site.mediaBase + path);
 
   // ---------- loops: fetch a little ahead, decode only what is on screen ----------
@@ -172,6 +209,9 @@
     if (!wall) return;
     for (const m of wall.querySelectorAll(".monitor")) m.remove();
     const clips = [];
+    // on phones the title panel comes first and the clips sit below it: they load like any other
+    // loop instead of holding up the loader
+    const eager = matchMedia("(min-width: 761px)").matches;
     (work.wall || []).forEach((slot, n) => {
       const item = byId(slot.id);
       if (!item) return;
@@ -182,9 +222,9 @@
         style: `--i:${n}`,
         "aria-label": canPlay ? `${t("tile.play")} — ${L(item.title)}` : L(item.title)
       },
-        loopVideo(item.media, ratio(item), { eager: true }),
+        loopVideo(item.media, ratio(item), { eager }),
         el("span", { class: "monitor-label mono", text: L(slot.label) }));
-      clips.push(m.querySelector("video").ready);
+      if (eager) clips.push(m.querySelector("video").ready);
       if (canPlay) m.addEventListener("click", () => openItem(item));
       wall.append(m);
     });
@@ -202,7 +242,7 @@
     return el("div", { class: "case" },
       el("p", { class: "mono case-eyebrow", text: t("case.eyebrow") }),
       el("h3", { class: "case-title", text: L(item.title) }),
-      el("p", { class: "mono case-sub", text: [item.client, L(item.role), item.duration].filter(Boolean).join(" · ") }),
+      el("p", { class: "mono case-sub", text: [item.client, L(item.role), item.duration].filter(filled).join(" · ") }),
       box);
   }
 
@@ -243,7 +283,7 @@
       after.currentTime = 0; before.currentTime = 0;
       after.play().catch(() => {});
     });
-    const meta = [item.client, L(item.role), item.year].filter(Boolean).join(" · ");
+    const meta = [item.client, L(item.role), item.year].filter(filled).join(" · ");
     return el("div", { class: "ba" }, stage,
       el("div", { class: "ba-bar mono" }, el("span", { text: `${L(item.title)}${meta ? " — " + meta : ""}` }), soundBtn));
   }
@@ -280,7 +320,7 @@
         el("span", { text: metric ? `${metric.value} ${L(metric.label)}` : item.duration || "" })),
       el("span", { class: "cap" },
         el("b", { text: (canPlay && !isStill ? "▶ " : "") + L(item.title) }),
-        el("small", { text: [item.client, L(item.role)].filter(Boolean).join(" · ") }))
+        el("small", { text: [item.client, L(item.role)].filter(filled).join(" · ") }))
     );
     // ← → in the player walk the grid the tile was opened from
     if (canPlay) box.addEventListener("click", () => { playlist = g.playlist.slice(); openPlayer(playlist.indexOf(item)); });
@@ -569,39 +609,73 @@
     }
   }
 
-  function renderRates() {
+  // the WhatsApp quote link: every main button on the page points here
+  const waLink = () => site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(t("wa.msg"))}` : "#contact";
+  const SVG = "http://www.w3.org/2000/svg";
+  const waIcon = () => {
+    const svg = document.createElementNS(SVG, "svg"), use = document.createElementNS(SVG, "use");
+    svg.setAttribute("class", "ico"); svg.setAttribute("aria-hidden", "true");
+    use.setAttribute("href", "#i-wa");
+    svg.append(use);
+    return svg;
+  };
+  const waButton = (label) => el("a", { class: "btn btn-ink btn-wa", href: waLink(), target: "_blank", rel: "noopener", "data-wa": "" },
+    waIcon(), el("span", { text: label }));
+
+  // no prices: who it is for, what it usually includes, and a quote button
+  function renderPackages() {
     const host = $("#rates-list");
     if (!host) return;
-    host.replaceChildren(...(site.rates || []).map((r) =>
-      el("div", { class: "rate" },
+    const packs = site.packages || [];
+    host.replaceChildren(...packs.map((r) =>
+      el("article", { class: "rate" },
         el("h3", { text: L(r.title) }),
-        el("ul", {}, (L(r.scope) || []).map((s) => el("li", { text: s }))),
-        el("span", { class: "price", text: r.price ? `${t("rates.from")} ${r.price}` : t("rates.onCall") })
-      )));
-    $("#rates").hidden = !(site.rates || []).length;
+        el("p", { class: "mono rate-label", text: t("rates.for") }),
+        el("p", { class: "rate-for", text: L(r.for) }),
+        el("p", { class: "mono rate-label", text: t("rates.includes") }),
+        el("ul", {}, (L(r.includes) || []).filter(filled).map((x) => el("li", { text: x }))),
+        el("p", { class: "price mono", text: t("rates.price") }),
+        waButton(t("cta.quoteCard")))));
+    $("#rates").hidden = !packs.length;
+  }
+
+  // answers are lists of sentences; one that still has a [COMPLETAR …] marker is left out,
+  // and a question with nothing left to say points to WhatsApp
+  function renderFaq() {
+    const host = $("#faq-list");
+    if (!host) return;
+    const faq = site.faq || [];
+    host.replaceChildren(...faq.map((f) => {
+      const said = (L(f.a) || []).filter(filled);
+      return el("details", { class: "qa" },
+        el("summary", { text: L(f.q) }),
+        el("div", { class: "qa-a" }, said.length ? said.map((x) => el("p", { text: x }))
+          : el("p", {}, el("a", { href: waLink(), target: "_blank", rel: "noopener", "data-wa": "", text: t("faq.fallback") }))));
+    }));
+    $("#faq").hidden = !faq.length;
   }
 
   function wireContact() {
-    const mailto = `mailto:${site.email}?subject=${encodeURIComponent(t("mail.subject"))}&body=${encodeURIComponent(t("mail.body"))}`;
-    for (const a of document.querySelectorAll("[data-cta]")) {
-      if (site.booking) { a.href = site.booking; a.target = "_blank"; a.rel = "noopener"; }
-      else if (a.closest(".contact")) a.href = mailto;
-      else a.href = "#contact";
+    for (const a of document.querySelectorAll("[data-wa]")) {
+      a.href = waLink();
+      if (site.whatsapp) { a.target = "_blank"; a.rel = "noopener"; }
     }
     const mail = $("#contact-mail");
-    mail.href = mailto;
-    mail.textContent = site.email;
-    const wa = $("#contact-wa");
-    // WhatsApp is how Brazilian clients reach out; US/EU clients get email + calendar only.
-    if (site.whatsapp && lang === "pt") {
-      wa.hidden = false;
-      wa.href = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Oi Kelson! Vi seu portfólio e quero conversar sobre um projeto.")}`;
-    } else wa.hidden = true;
+    if (mail) {
+      mail.href = `mailto:${site.email}?subject=${encodeURIComponent(t("mail.subject"))}&body=${encodeURIComponent(t("mail.body"))}`;
+      mail.querySelector("[data-email]").textContent = site.email;
+    }
+    const ig = $("#contact-ig");
+    if (ig && site.instagram) {
+      ig.href = `https://www.instagram.com/${site.instagram}/`;
+      ig.querySelector(".contact-val").textContent = `@${site.instagram}`;
+    }
     $("#foot-links").replaceChildren(...(site.links || []).map((l) => el("a", { href: l.url, target: "_blank", rel: "noopener", text: l.label })));
   }
 
   function applyStatic() {
     document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
+    if (!document.body.dataset.page) document.title = t("title.home");
     for (const n of document.querySelectorAll("[data-i18n]")) n.textContent = t(n.dataset.i18n);
     const btn = $("[data-lang-toggle]");
     btn.textContent = t("lang.other");
@@ -627,10 +701,11 @@
     relayout();
     armLoops();
     renderProof();
-    renderRates();
+    renderPackages();
+    renderFaq();
     wireContact();
     // "Scene 01 — Work", "Scene 02 — How it works"… across every section head
-    const heads = [...document.querySelectorAll("#work .idx, #design .idx, #proof .idx, #process .idx, #rates .idx, #contact .idx")]
+    const heads = [...document.querySelectorAll("#servicos .idx, #work .idx, #design .idx, #proof .idx, #process .idx, #rates .idx, #sobre .idx, #faq .idx")]
       .filter((x) => !x.closest("[hidden]"));
     heads.forEach((x, i) => {
       const label = x.dataset.scene || x.closest("section").querySelector(".h2, .kicker")?.textContent || "";
@@ -646,12 +721,23 @@
       }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 })
     : null;
   function reveal() {
-    const targets = document.querySelectorAll(".sec-head, .block-head, .case, .other, .mosaic, .steps, .rates, .contact > *, .proof > *");
+    const targets = document.querySelectorAll(".sec-head, .block-head, .case, .other, .mosaic, .services, .steps, .rates, .about, .faq, .contact > *, .proof > *");
     for (const n of targets) {
       if (!revealObserver) { n.classList.add("is-in"); continue; }
       n.setAttribute("data-reveal", "");
       revealObserver.observe(n);
     }
+  }
+
+  // ---------- phones: a small WhatsApp button once the hero's own buttons have scrolled away ----------
+  // (pages without a hero — /design — count "near the top" instead), and it steps aside at the contact block
+  if ("IntersectionObserver" in window && $(".fab")) {
+    const heroBtns = $(".hero .panel-foot");
+    let top = true, contact = false;
+    const update = () => document.documentElement.classList.toggle("show-fab", !top && !contact);
+    new IntersectionObserver(([e]) => { contact = e.isIntersecting; update(); }).observe($("#contact"));
+    if (heroBtns) new IntersectionObserver(([e]) => { top = e.isIntersecting; update(); }).observe(heroBtns);
+    else addEventListener("scroll", () => { const t = scrollY < 400; if (t !== top) { top = t; update(); } }, { passive: true });
   }
 
   // ---------- top bar hides while scrolling down, comes back on the way up ----------
@@ -730,7 +816,7 @@
     clearStage();
     stage.className = `player-stage ${vert ? "v" : "h"}`;
     dlg.classList.toggle("is-v", vert);
-    $("#player-title").textContent = [L(item.title), item.client].filter(Boolean).join(" — ");
+    $("#player-title").textContent = [L(item.title), item.client].filter(filled).join(" — ");
     dlg.classList.toggle("is-still", still(item));
     let node;
     if (still(item)) {
@@ -796,8 +882,8 @@
   const intro = $("#intro");
   let dataReady;
   let heroReady = Promise.resolve();
-  // loader on every visit: stays at least 3s, then slides up once the hero clips can play (max 5s —
-  // past that the posters cover and each clip fades in when it is ready)
+  // loader: a short beat (min 0.9s), then slides up once the page is built and, on desktop, the hero
+  // clips can play (max 3s — past that the posters cover and each clip fades in when it is ready)
   const introDone = new Promise((resolve) => {
     if (!intro) return resolve();
     let gone = false;
@@ -811,7 +897,7 @@
     intro.addEventListener("click", finish, { once: true });
     // dataReady is assigned further down in this same script, so read it on the next tick
     const ready = Promise.resolve().then(() => dataReady).catch(() => {}).then(() => heroReady);
-    Promise.race([Promise.all([at(3000), ready]), at(5000)]).then(finish);
+    Promise.race([Promise.all([at(900), ready]), at(3000)]).then(finish);
   });
 
   dataReady = Promise.all([

@@ -3,56 +3,45 @@
     {
       "id": "clips",
       "title": {
-        "en": "Podcast clips",
-        "pt": "Cortes de podcast"
+        "en": "Podcasts",
+        "pt": "Podcasts"
       },
       "lede": {
-        "en": "Long conversations cut into vertical clips for Shorts, Reels and TikTok. Hook first, captions, reframing, sound.",
-        "pt": "Conversas longas transformadas em cortes verticais para Shorts, Reels e TikTok. Gancho primeiro, legenda, reenquadramento, som."
-      }
-    },
-    {
-      "id": "social",
-      "title": {
-        "en": "Brand & social",
-        "pt": "Marca & social"
-      },
-      "lede": {
-        "en": "Launches, teasers and product films for brands, built for the feed.",
-        "pt": "Lançamentos, teasers e filmes de produto para marcas, feitos para o feed."
+        "en": "Podcast clips for Reels, Shorts and TikTok: hook first, captions, reframing, sound.",
+        "pt": "Cortes de podcast para Reels, Shorts e TikTok: gancho no início, legenda, reenquadramento e som."
       }
     },
     {
       "id": "events",
       "title": {
-        "en": "Events & sports",
-        "pt": "Eventos & esporte"
+        "en": "Events",
+        "pt": "Eventos"
       },
       "lede": {
-        "en": "Event films and same-day edits. Cuts timed to the track, the energy of the room kept intact.",
-        "pt": "Filmes de evento e same day edits. Cortes no tempo da música, a energia do lugar preservada."
+        "en": "Aftermovies, event films and same-day edits, cut on the day of the event.",
+        "pt": "Aftermovies, filmes de evento e same day edits, o vídeo editado no mesmo dia do evento."
       }
     },
     {
-      "id": "gaming",
+      "id": "brands",
       "title": {
-        "en": "Gaming",
-        "pt": "Games"
+        "en": "Brands",
+        "pt": "Marcas"
       },
       "lede": {
-        "en": "Montages with beat-locked sync and effects that stay out of the way of the play.",
-        "pt": "Montagens com sync na batida e efeitos que não atrapalham a jogada."
+        "en": "Brand videos for the feed: launches, teasers, product and logo animation.",
+        "pt": "Vídeos para marcas, feitos para o feed: lançamentos, teasers, produto e animação de logo."
       }
     },
     {
-      "id": "motion",
+      "id": "sports",
       "title": {
-        "en": "Motion",
-        "pt": "Motion"
+        "en": "Sports",
+        "pt": "Esporte"
       },
       "lede": {
-        "en": "Intros and logo animations for brands and courses.",
-        "pt": "Intros e animações de logo para marcas e cursos."
+        "en": "Motorsport, futsal and esports, cut to the pace of the action.",
+        "pt": "Automobilismo, futsal e e-sports, com cortes no ritmo da ação."
       }
     },
     {
@@ -74,8 +63,8 @@
       "area": "b",
       "id": "granja360-aline-viott",
       "label": {
-        "en": "Podcast clip",
-        "pt": "Corte de podcast"
+        "en": "Podcast",
+        "pt": "Podcast"
       }
     },
     {
@@ -90,16 +79,16 @@
       "area": "a",
       "id": "voodoo-lounge-vinyl-night",
       "label": {
-        "en": "Event film",
-        "pt": "Filme de evento"
+        "en": "Event",
+        "pt": "Evento"
       }
     },
     {
       "area": "c1",
       "id": "superbike-final",
       "label": {
-        "en": "Motorsport",
-        "pt": "Motorsport"
+        "en": "Sports",
+        "pt": "Esporte"
       }
     },
     {
@@ -211,169 +200,6 @@
       "youtube": null
     },
     {
-      "id": "skoria-o-sequestro",
-      "section": "social",
-      "title": {
-        "en": "Skoria — O Sequestro",
-        "pt": "Skoria — O Sequestro"
-      },
-      "client": "Skoria",
-      "year": 2026,
-      "format": "9:16",
-      "duration": "0:32",
-      "role": {
-        "en": "Edit, animation, sound",
-        "pt": "Edição, animação, som"
-      },
-      "metrics": [],
-      "media": {
-        "loop": "https://media.kelsonfilms.xyz/work/skoria-o-sequestro/loop.159e21cf.mp4",
-        "poster": "https://media.kelsonfilms.xyz/work/skoria-o-sequestro/poster.a2073897.jpg",
-        "full": "https://media.kelsonfilms.xyz/work/skoria-o-sequestro/full.4ac1c3e1.mp4",
-        "fullSd": "https://media.kelsonfilms.xyz/work/skoria-o-sequestro/full-sd.9e7ef572.mp4"
-      },
-      "youtube": null
-    },
-    {
-      "id": "drift-night",
-      "section": "social",
-      "title": {
-        "en": "Drift — night event",
-        "pt": "Drift — evento noturno"
-      },
-      "client": "Drift Series",
-      "year": 2026,
-      "format": "9:16",
-      "duration": "0:21",
-      "role": {
-        "en": "Edit, speed ramps, sound",
-        "pt": "Edição, speed ramp, som"
-      },
-      "metrics": [
-        {
-          "value": "3.9K",
-          "label": {
-            "en": "views",
-            "pt": "views"
-          }
-        }
-      ],
-      "media": {
-        "loop": "https://media.kelsonfilms.xyz/work/drift-night/loop.34a7a9ce.mp4",
-        "poster": "https://media.kelsonfilms.xyz/work/drift-night/poster.2736c814.jpg",
-        "full": "https://media.kelsonfilms.xyz/work/drift-night/full.48aabd47.mp4",
-        "fullSd": "https://media.kelsonfilms.xyz/work/drift-night/full-sd.afb4a635.mp4",
-        "loopHd": "https://media.kelsonfilms.xyz/work/drift-night/loop-hd.8b2fbf63.mp4",
-        "posterHd": "https://media.kelsonfilms.xyz/work/drift-night/poster-hd.b7ac825b.jpg"
-      },
-      "youtube": null
-    },
-    {
-      "id": "skoria-a-vinganca",
-      "section": "social",
-      "title": {
-        "en": "Skoria — A Vingança",
-        "pt": "Skoria — A Vingança"
-      },
-      "client": "Skoria",
-      "year": 2026,
-      "format": "9:16",
-      "duration": "0:26",
-      "role": {
-        "en": "Edit, micro-cuts, sound",
-        "pt": "Edição, microcortes, som"
-      },
-      "metrics": [
-        {
-          "value": "2.4K",
-          "label": {
-            "en": "views",
-            "pt": "views"
-          }
-        }
-      ],
-      "media": {
-        "loop": "https://media.kelsonfilms.xyz/work/skoria-a-vinganca/loop.0835b302.mp4",
-        "poster": "https://media.kelsonfilms.xyz/work/skoria-a-vinganca/poster.ad7acb53.jpg",
-        "full": "https://media.kelsonfilms.xyz/work/skoria-a-vinganca/full.4582b3f4.mp4",
-        "fullSd": "https://media.kelsonfilms.xyz/work/skoria-a-vinganca/full-sd.636aade7.mp4"
-      },
-      "youtube": null
-    },
-    {
-      "id": "franchi-cookies",
-      "section": "social",
-      "title": {
-        "en": "Franchi — cookies",
-        "pt": "Franchi — cookies"
-      },
-      "client": "Franchi",
-      "year": 2026,
-      "format": "9:16",
-      "duration": "0:22",
-      "role": {
-        "en": "Edit, color",
-        "pt": "Edição, cor"
-      },
-      "metrics": [],
-      "media": {
-        "loop": "https://media.kelsonfilms.xyz/work/franchi-cookies/loop.eb053b7b.mp4",
-        "poster": "https://media.kelsonfilms.xyz/work/franchi-cookies/poster.89b8077f.jpg",
-        "full": "https://media.kelsonfilms.xyz/work/franchi-cookies/full.d2c9a641.mp4",
-        "fullSd": "https://media.kelsonfilms.xyz/work/franchi-cookies/full-sd.b555adf2.mp4",
-        "loopHd": "https://media.kelsonfilms.xyz/work/franchi-cookies/loop-hd.96e4c90d.mp4",
-        "posterHd": "https://media.kelsonfilms.xyz/work/franchi-cookies/poster-hd.5ce8de21.jpg"
-      },
-      "youtube": null
-    },
-    {
-      "id": "franchi-coffee",
-      "section": "social",
-      "title": {
-        "en": "Franchi — coffee",
-        "pt": "Franchi — café"
-      },
-      "client": "Franchi",
-      "year": 2026,
-      "format": "9:16",
-      "duration": "0:21",
-      "role": {
-        "en": "Edit, color",
-        "pt": "Edição, cor"
-      },
-      "metrics": [],
-      "media": {
-        "loop": "https://media.kelsonfilms.xyz/work/franchi-coffee/loop.0cd46910.mp4",
-        "poster": "https://media.kelsonfilms.xyz/work/franchi-coffee/poster.d446126d.jpg",
-        "full": "https://media.kelsonfilms.xyz/work/franchi-coffee/full.2b89723e.mp4",
-        "fullSd": "https://media.kelsonfilms.xyz/work/franchi-coffee/full-sd.1b8b0a29.mp4"
-      },
-      "youtube": null
-    },
-    {
-      "id": "unect-promo",
-      "section": "social",
-      "title": {
-        "en": "Unect Jr — promo",
-        "pt": "Unect Jr — promo"
-      },
-      "client": "Unect Jr",
-      "year": 2026,
-      "format": "9:16",
-      "duration": "0:18",
-      "role": {
-        "en": "Motion, edit",
-        "pt": "Motion, edição"
-      },
-      "metrics": [],
-      "media": {
-        "loop": "https://media.kelsonfilms.xyz/work/unect-promo/loop.5d17aa87.mp4",
-        "poster": "https://media.kelsonfilms.xyz/work/unect-promo/poster.fd8bd1c2.jpg",
-        "full": "https://media.kelsonfilms.xyz/work/unect-promo/full.d781616f.mp4"
-      },
-      "youtube": null
-    },
-    {
       "id": "aftermovie-maringa",
       "section": "events",
       "title": {
@@ -396,32 +222,6 @@
         "fullSd": "https://media.kelsonfilms.xyz/work/aftermovie-maringa/full-sd.c6906b7c.mp4",
         "loopHd": "https://media.kelsonfilms.xyz/work/aftermovie-maringa/loop-hd.efb14759.mp4",
         "posterHd": "https://media.kelsonfilms.xyz/work/aftermovie-maringa/poster-hd.633494ad.jpg"
-      },
-      "youtube": null
-    },
-    {
-      "id": "superbike-final",
-      "section": "events",
-      "title": {
-        "en": "Superbike — final",
-        "pt": "Superbike — final"
-      },
-      "client": "Superbike Brasil",
-      "year": 2026,
-      "format": "16:9",
-      "duration": "0:46",
-      "role": {
-        "en": "Event film · edit, color, sound",
-        "pt": "Filme do evento · edição, cor, som"
-      },
-      "metrics": [],
-      "media": {
-        "loop": "https://media.kelsonfilms.xyz/work/superbike-final/loop.677d5ba1.mp4",
-        "poster": "https://media.kelsonfilms.xyz/work/superbike-final/poster.13c1dde0.jpg",
-        "full": "https://media.kelsonfilms.xyz/work/superbike-final/full.3a93a05f.mp4",
-        "fullSd": "https://media.kelsonfilms.xyz/work/superbike-final/full-sd.4b6617d4.mp4",
-        "loopHd": "https://media.kelsonfilms.xyz/work/superbike-final/loop-hd.12dcc4e4.mp4",
-        "posterHd": "https://media.kelsonfilms.xyz/work/superbike-final/poster-hd.066e5ff7.jpg"
       },
       "youtube": null
     },
@@ -477,37 +277,13 @@
       "youtube": null
     },
     {
-      "id": "futsal-championship",
-      "section": "events",
-      "title": {
-        "en": "Futsal — championship",
-        "pt": "Futsal — campeonato"
-      },
-      "client": "Futsal League",
-      "year": 2026,
-      "format": "16:9",
-      "duration": "1:47",
-      "role": {
-        "en": "Edit, sound design",
-        "pt": "Edição, sound design"
-      },
-      "metrics": [],
-      "media": {
-        "loop": "https://media.kelsonfilms.xyz/work/futsal-championship/loop.0f9052fa.mp4",
-        "poster": "https://media.kelsonfilms.xyz/work/futsal-championship/poster.215484cd.jpg",
-        "full": "https://media.kelsonfilms.xyz/work/futsal-championship/full.83c95098.mp4",
-        "fullSd": "https://media.kelsonfilms.xyz/work/futsal-championship/full-sd.c5ff4324.mp4"
-      },
-      "youtube": null
-    },
-    {
       "id": "sameday-day-2",
       "section": "events",
       "title": {
         "en": "Same Day Edit — day 2",
         "pt": "Same Day Edit — dia 2"
       },
-      "client": "Festival",
+      "client": "[COMPLETAR: cliente ou evento do Same Day Edit — dia 2]",
       "year": 2026,
       "format": "16:9",
       "duration": "3:48",
@@ -531,7 +307,7 @@
         "en": "Same Day Edit — day 1",
         "pt": "Same Day Edit — dia 1"
       },
-      "client": "Festival",
+      "client": "[COMPLETAR: cliente ou evento — é o LDJR Odisseia?]",
       "year": 2026,
       "format": "16:9",
       "duration": "2:19",
@@ -555,7 +331,7 @@
         "en": "Same Day Edit — highlights",
         "pt": "Same Day Edit — melhores momentos"
       },
-      "client": "Festival",
+      "client": "[COMPLETAR: cliente ou evento — é o LDJR Odisseia?]",
       "year": 2026,
       "format": "16:9",
       "duration": "2:10",
@@ -579,7 +355,7 @@
         "en": "Same Day Edit — day 3",
         "pt": "Same Day Edit — dia 3"
       },
-      "client": "Festival",
+      "client": "[COMPLETAR: cliente ou evento — é o LDJR Odisseia?]",
       "year": 2026,
       "format": "16:9",
       "duration": "2:10",
@@ -597,55 +373,137 @@
       "youtube": null
     },
     {
-      "id": "valorant-mickey",
-      "section": "gaming",
+      "id": "skoria-o-sequestro",
+      "section": "brands",
       "title": {
-        "en": "Valorant — Mickey",
-        "pt": "Valorant — Mickey"
+        "en": "Skoria — O Sequestro",
+        "pt": "Skoria — O Sequestro"
       },
-      "client": "Gaming",
+      "client": "Skoria",
       "year": 2026,
-      "format": "16:9",
-      "duration": "0:14",
+      "format": "9:16",
+      "duration": "0:32",
       "role": {
-        "en": "Edit, sync, VFX",
-        "pt": "Edição, sync, VFX"
+        "en": "Edit, animation, sound",
+        "pt": "Edição, animação, som"
       },
       "metrics": [],
       "media": {
-        "loop": "https://media.kelsonfilms.xyz/work/valorant-mickey/loop.a47febb9.mp4",
-        "poster": "https://media.kelsonfilms.xyz/work/valorant-mickey/poster.2fd422cf.jpg",
-        "full": "https://media.kelsonfilms.xyz/work/valorant-mickey/full.994991b1.mp4",
-        "fullSd": "https://media.kelsonfilms.xyz/work/valorant-mickey/full-sd.979691ed.mp4"
+        "loop": "https://media.kelsonfilms.xyz/work/skoria-o-sequestro/loop.159e21cf.mp4",
+        "poster": "https://media.kelsonfilms.xyz/work/skoria-o-sequestro/poster.a2073897.jpg",
+        "full": "https://media.kelsonfilms.xyz/work/skoria-o-sequestro/full.4ac1c3e1.mp4",
+        "fullSd": "https://media.kelsonfilms.xyz/work/skoria-o-sequestro/full-sd.9e7ef572.mp4"
       },
       "youtube": null
     },
     {
-      "id": "valorant-minute",
-      "section": "gaming",
+      "id": "skoria-a-vinganca",
+      "section": "brands",
       "title": {
-        "en": "Valorant — minute",
-        "pt": "Valorant — minute"
+        "en": "Skoria — A Vingança",
+        "pt": "Skoria — A Vingança"
       },
-      "client": "Gaming",
+      "client": "Skoria",
       "year": 2026,
-      "format": "16:9",
-      "duration": "0:06",
+      "format": "9:16",
+      "duration": "0:26",
       "role": {
-        "en": "Edit, sync",
-        "pt": "Edição, sync"
+        "en": "Edit, micro-cuts, sound",
+        "pt": "Edição, microcortes, som"
+      },
+      "metrics": [
+        {
+          "value": "2.4K",
+          "label": {
+            "en": "views",
+            "pt": "views"
+          }
+        }
+      ],
+      "media": {
+        "loop": "https://media.kelsonfilms.xyz/work/skoria-a-vinganca/loop.0835b302.mp4",
+        "poster": "https://media.kelsonfilms.xyz/work/skoria-a-vinganca/poster.ad7acb53.jpg",
+        "full": "https://media.kelsonfilms.xyz/work/skoria-a-vinganca/full.4582b3f4.mp4",
+        "fullSd": "https://media.kelsonfilms.xyz/work/skoria-a-vinganca/full-sd.636aade7.mp4"
+      },
+      "youtube": null
+    },
+    {
+      "id": "franchi-cookies",
+      "section": "brands",
+      "title": {
+        "en": "Franchi — cookies",
+        "pt": "Franchi — cookies"
+      },
+      "client": "Franchi",
+      "year": 2026,
+      "format": "9:16",
+      "duration": "0:22",
+      "role": {
+        "en": "Edit, color",
+        "pt": "Edição, cor"
       },
       "metrics": [],
       "media": {
-        "loop": "https://media.kelsonfilms.xyz/work/valorant-minute/loop.c5e81163.mp4",
-        "poster": "https://media.kelsonfilms.xyz/work/valorant-minute/poster.8dad5e38.jpg",
-        "full": "https://media.kelsonfilms.xyz/work/valorant-minute/full.140a8808.mp4"
+        "loop": "https://media.kelsonfilms.xyz/work/franchi-cookies/loop.eb053b7b.mp4",
+        "poster": "https://media.kelsonfilms.xyz/work/franchi-cookies/poster.89b8077f.jpg",
+        "full": "https://media.kelsonfilms.xyz/work/franchi-cookies/full.d2c9a641.mp4",
+        "fullSd": "https://media.kelsonfilms.xyz/work/franchi-cookies/full-sd.b555adf2.mp4",
+        "loopHd": "https://media.kelsonfilms.xyz/work/franchi-cookies/loop-hd.96e4c90d.mp4",
+        "posterHd": "https://media.kelsonfilms.xyz/work/franchi-cookies/poster-hd.5ce8de21.jpg"
+      },
+      "youtube": null
+    },
+    {
+      "id": "franchi-coffee",
+      "section": "brands",
+      "title": {
+        "en": "Franchi — coffee",
+        "pt": "Franchi — café"
+      },
+      "client": "Franchi",
+      "year": 2026,
+      "format": "9:16",
+      "duration": "0:21",
+      "role": {
+        "en": "Edit, color",
+        "pt": "Edição, cor"
+      },
+      "metrics": [],
+      "media": {
+        "loop": "https://media.kelsonfilms.xyz/work/franchi-coffee/loop.0cd46910.mp4",
+        "poster": "https://media.kelsonfilms.xyz/work/franchi-coffee/poster.d446126d.jpg",
+        "full": "https://media.kelsonfilms.xyz/work/franchi-coffee/full.2b89723e.mp4",
+        "fullSd": "https://media.kelsonfilms.xyz/work/franchi-coffee/full-sd.1b8b0a29.mp4"
+      },
+      "youtube": null
+    },
+    {
+      "id": "unect-promo",
+      "section": "brands",
+      "title": {
+        "en": "Unect Jr — promo",
+        "pt": "Unect Jr — promo"
+      },
+      "client": "Unect Jr",
+      "year": 2026,
+      "format": "9:16",
+      "duration": "0:18",
+      "role": {
+        "en": "Motion, edit",
+        "pt": "Motion, edição"
+      },
+      "metrics": [],
+      "media": {
+        "loop": "https://media.kelsonfilms.xyz/work/unect-promo/loop.5d17aa87.mp4",
+        "poster": "https://media.kelsonfilms.xyz/work/unect-promo/poster.fd8bd1c2.jpg",
+        "full": "https://media.kelsonfilms.xyz/work/unect-promo/full.d781616f.mp4"
       },
       "youtube": null
     },
     {
       "id": "saber-gestao-intro",
-      "section": "motion",
+      "section": "brands",
       "title": {
         "en": "Saber Gestão — course intro",
         "pt": "Saber Gestão — intro de curso"
@@ -668,7 +526,7 @@
     },
     {
       "id": "saber-pdi-logo",
-      "section": "motion",
+      "section": "brands",
       "title": {
         "en": "Saber PDI — logo animation",
         "pt": "Saber PDI — animação de logo"
@@ -686,6 +544,137 @@
         "loop": "https://media.kelsonfilms.xyz/work/saber-pdi-logo/loop.44455dc1.mp4",
         "poster": "https://media.kelsonfilms.xyz/work/saber-pdi-logo/poster.275d4045.jpg",
         "full": "https://media.kelsonfilms.xyz/work/saber-pdi-logo/full.70a7b703.mp4"
+      },
+      "youtube": null
+    },
+    {
+      "id": "superbike-final",
+      "section": "sports",
+      "title": {
+        "en": "Superbike — final",
+        "pt": "Superbike — final"
+      },
+      "client": "Superbike Brasil",
+      "year": 2026,
+      "format": "16:9",
+      "duration": "0:46",
+      "role": {
+        "en": "Event film · edit, color, sound",
+        "pt": "Filme do evento · edição, cor, som"
+      },
+      "metrics": [],
+      "media": {
+        "loop": "https://media.kelsonfilms.xyz/work/superbike-final/loop.677d5ba1.mp4",
+        "poster": "https://media.kelsonfilms.xyz/work/superbike-final/poster.13c1dde0.jpg",
+        "full": "https://media.kelsonfilms.xyz/work/superbike-final/full.3a93a05f.mp4",
+        "fullSd": "https://media.kelsonfilms.xyz/work/superbike-final/full-sd.4b6617d4.mp4",
+        "loopHd": "https://media.kelsonfilms.xyz/work/superbike-final/loop-hd.12dcc4e4.mp4",
+        "posterHd": "https://media.kelsonfilms.xyz/work/superbike-final/poster-hd.066e5ff7.jpg"
+      },
+      "youtube": null
+    },
+    {
+      "id": "drift-night",
+      "section": "sports",
+      "title": {
+        "en": "Drift — night event",
+        "pt": "Drift — evento noturno"
+      },
+      "client": "Drift Series",
+      "year": 2026,
+      "format": "9:16",
+      "duration": "0:21",
+      "role": {
+        "en": "Edit, speed ramps, sound",
+        "pt": "Edição, speed ramp, som"
+      },
+      "metrics": [
+        {
+          "value": "3.9K",
+          "label": {
+            "en": "views",
+            "pt": "views"
+          }
+        }
+      ],
+      "media": {
+        "loop": "https://media.kelsonfilms.xyz/work/drift-night/loop.34a7a9ce.mp4",
+        "poster": "https://media.kelsonfilms.xyz/work/drift-night/poster.2736c814.jpg",
+        "full": "https://media.kelsonfilms.xyz/work/drift-night/full.48aabd47.mp4",
+        "fullSd": "https://media.kelsonfilms.xyz/work/drift-night/full-sd.afb4a635.mp4",
+        "loopHd": "https://media.kelsonfilms.xyz/work/drift-night/loop-hd.8b2fbf63.mp4",
+        "posterHd": "https://media.kelsonfilms.xyz/work/drift-night/poster-hd.b7ac825b.jpg"
+      },
+      "youtube": null
+    },
+    {
+      "id": "futsal-championship",
+      "section": "sports",
+      "title": {
+        "en": "Futsal — championship",
+        "pt": "Futsal — campeonato"
+      },
+      "client": "[COMPLETAR: cliente ou campeonato do futsal]",
+      "year": 2026,
+      "format": "16:9",
+      "duration": "1:47",
+      "role": {
+        "en": "Edit, sound design",
+        "pt": "Edição, sound design"
+      },
+      "metrics": [],
+      "media": {
+        "loop": "https://media.kelsonfilms.xyz/work/futsal-championship/loop.0f9052fa.mp4",
+        "poster": "https://media.kelsonfilms.xyz/work/futsal-championship/poster.215484cd.jpg",
+        "full": "https://media.kelsonfilms.xyz/work/futsal-championship/full.83c95098.mp4",
+        "fullSd": "https://media.kelsonfilms.xyz/work/futsal-championship/full-sd.c5ff4324.mp4"
+      },
+      "youtube": null
+    },
+    {
+      "id": "valorant-mickey",
+      "section": "sports",
+      "title": {
+        "en": "Valorant — Mickey",
+        "pt": "Valorant — Mickey"
+      },
+      "client": "[COMPLETAR: cliente ou projeto pessoal (Valorant)]",
+      "year": 2026,
+      "format": "16:9",
+      "duration": "0:14",
+      "role": {
+        "en": "Edit, sync, VFX",
+        "pt": "Edição, sync, VFX"
+      },
+      "metrics": [],
+      "media": {
+        "loop": "https://media.kelsonfilms.xyz/work/valorant-mickey/loop.a47febb9.mp4",
+        "poster": "https://media.kelsonfilms.xyz/work/valorant-mickey/poster.2fd422cf.jpg",
+        "full": "https://media.kelsonfilms.xyz/work/valorant-mickey/full.994991b1.mp4",
+        "fullSd": "https://media.kelsonfilms.xyz/work/valorant-mickey/full-sd.979691ed.mp4"
+      },
+      "youtube": null
+    },
+    {
+      "id": "valorant-minute",
+      "section": "sports",
+      "title": {
+        "en": "Valorant — minute",
+        "pt": "Valorant — minute"
+      },
+      "client": "[COMPLETAR: cliente ou projeto pessoal (Valorant)]",
+      "year": 2026,
+      "format": "16:9",
+      "duration": "0:06",
+      "role": {
+        "en": "Edit, sync",
+        "pt": "Edição, sync"
+      },
+      "metrics": [],
+      "media": {
+        "loop": "https://media.kelsonfilms.xyz/work/valorant-minute/loop.c5e81163.mp4",
+        "poster": "https://media.kelsonfilms.xyz/work/valorant-minute/poster.8dad5e38.jpg",
+        "full": "https://media.kelsonfilms.xyz/work/valorant-minute/full.140a8808.mp4"
       },
       "youtube": null
     },

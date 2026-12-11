@@ -11,7 +11,8 @@
     { "source": "/projetos-especiais.html", "destination": "/?lang=pt#contact", "permanent": true },
     { "source": "/(filmmaker|games|motion|fotografia|shorts|esportes).html", "destination": "/", "permanent": true },
     { "source": "/(_headers|_redirects)", "destination": "/", "permanent": false },
-    { "source": "/pt", "destination": "/?lang=pt", "permanent": false }
+    { "source": "/pt", "destination": "/?lang=pt", "permanent": false },
+    { "source": "/en", "destination": "/?lang=en", "permanent": false }
   ],
   "headers": [
     {

@@ -1,11 +1,13 @@
 # PureRed — portfólio de Kelson Budin
 
-Portfólio de **editor de vídeo**. O site existe para uma coisa: quem chega por um cold email assiste ao trabalho em 30 segundos e marca uma call.
+Portfólio de **filmmaker e editor de vídeo** em Londrina. O site existe para uma coisa: quem chega pelo Instagram entende em 5 segundos o que é (captação + edição de vídeo para podcasts, eventos e marcas, em Londrina e remoto) e pede orçamento no WhatsApp.
 
-- Uma página, EN por padrão, PT com `?lang=pt` (ou automático para navegador em português).
+- Uma página, **português por padrão**; inglês pelo botão EN, `?lang=en` ou `/en`. Os textos ficam em `UI` no `site/assets/site.js` (pt e en).
 - Design editorial/brutalista: tinta preta sobre branco, com o reflexo iridescente de fundo de CD.
-- Todo vídeo roda em loop mudo quando entra na tela (inclusive no celular) e abre com som no player.
-- Um CTA: **Book a call** (Cal.com/Calendly quando configurado, senão e-mail pré-preenchido). WhatsApp só aparece na versão PT.
+- Celular primeiro: no telefone o título e os botões vêm antes dos vídeos, e um botão flutuante de WhatsApp aparece depois que os botões da abertura saem da tela.
+- Todo vídeo roda em loop mudo quando entra na tela e abre com som no player.
+- Um CTA: **Pedir orçamento no WhatsApp** (`whatsapp` + mensagem `wa.msg`). Todo elemento com `data-wa` vira esse link. Depois vêm e-mail e Instagram.
+- **Marcadores `[COMPLETAR: …]`**: informação que só o Kelson tem. Ficam no código/dados e **nunca aparecem no site** (o `site.js` esconde qualquer texto que contenha `[COMPLETAR`). Para publicar uma informação, troque o marcador pelo texto.
 
 ## Estrutura
 
@@ -38,7 +40,7 @@ vercel.json            publica site/ na Vercel + redirects dos links antigos
 ```json
 {
   "id": "podcast-ep42-clip3",
-  "section": "clips",                    // clips | before-after | longform | brand | rhythm
+  "section": "clips",                    // clips (podcasts) | events | brands | sports | before-after | posters (página Design)
   "title": { "en": "…", "pt": "…" },
   "client": "The X Podcast",
   "year": 2026,
@@ -59,7 +61,7 @@ vercel.json            publica site/ na Vercel + redirects dos links antigos
 - **Design** (página própria, `/design` = `site/design.html`; na home, item "Design" no menu e botão "Design & fotografia ↗" junto dos filtros): `python3 scripts/encode-image.py arte.jpg art-nome`, depois `python3 scripts/b2_upload.py media-out` e cole o trecho impresso em `items` com a `section` da categoria (hoje `posters`). O item leva `media.thumb` + `media.image` em vez de loop e vídeo; abre inteiro no player e nunca é cortado pelo mosaico. Para uma categoria nova (thumbnails, identidade visual…), crie em `sections` com `"group": "design"`: ela entra na seção Design, e os filtros aparecem lá sozinhos quando houver mais de uma.
 - A abertura (`wall`: área + `id` + rótulo) e o case em destaque (`featured`) só apontam para `id`s de `items`, então todo vídeo que aparece lá em cima também está no mosaico.
 
-**Contato, pacotes, depoimentos** — `site/data/site.json`. `booking`, `price`, `clients` e `testimonials` vazios simplesmente não aparecem.
+**Contato, pacotes, FAQ, depoimentos** — `site/data/site.json`: `whatsapp` (só números, com DDI e DDD), `email`, `instagram`, `packages` (para quem é + o que normalmente inclui, sem preço), `faq` (cada resposta é uma lista de frases; frase com `[COMPLETAR` fica de fora, e pergunta sem nenhuma frase pronta mostra "Me chama no WhatsApp"). `clients` e `testimonials` vazios simplesmente não aparecem.
 
 Não há mais painel admin: o conteúdo é esse JSON, versionado no git.
 
